@@ -52,6 +52,20 @@ npx supabase@3.8.0 db query --remote=PROJECT_ID "update agent_private.gate set e
 
 Set `liveAgentUrl` in `src/app/live-config.ts` to `https://PROJECT_ID.supabase.co/functions/v1/agent-step`. Run the checks, make one real plan locally, then publish.
 
+## Keep it on, and check before a demo
+
+Leave live AI on. Recruiters may open the site at any time, and the limits cap its use. Turn it off only if usage looks wrong, the key may have leaked, or a provider starts asking for payment.
+
+The main risk is a pause. Supabase [pauses free projects](https://supabase.com/docs/guides/platform/free-project-pausing) after about a week of low activity. It emails a warning about a week before. While paused, live AI is unavailable and the other modes still work.
+
+Before an interview:
+
+1. **The day before,** open the project in the [Supabase dashboard](https://supabase.com/dashboard/project/jppofqjbjbgpwxvvarpn). If it is paused, select **Resume project**.
+2. **The day before,** make one plan on the live site with **Live AI agents**.
+3. **On the day,** make one more plan, then wait a minute. The daily limit resets at midnight UTC.
+
+If live AI fails during the demo, use rule-based planning and show the [live timeline screenshot](images/portfolio/live-ai-timeline.png).
+
 ## Turn it off
 
 This takes effect on the next request:

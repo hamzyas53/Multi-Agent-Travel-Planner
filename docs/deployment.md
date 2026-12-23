@@ -1,12 +1,12 @@
 # GitHub Pages deployment
 
-The release serves a React and Vite build from GitHub Pages. The browser runs local planning and the fixture-backed LangGraph simulation. IndexedDB holds visitor itineraries and monitoring on the same origin. Optional lookups go directly to Open-Meteo and Frankfurter from the browser. The Pages artifact contains static files and requires no application server or visitor account. [Architecture](architecture.md) · [Catalog provenance](../data/provenance.md)
+The release serves a React and Vite build from GitHub Pages. The browser runs rule-based planning and the LangGraph workflow. IndexedDB holds visitor itineraries and monitoring on the same origin. Optional lookups go directly to Open-Meteo and Frankfurter from the browser. The Pages artifact contains static files and requires no visitor account. Live AI calls a separate Supabase function. [Architecture](architecture.md) · [Catalog provenance](../data/provenance.md)
 
 ## Verified release
 
-GitHub Pages published `4835bf255eec4fa2daec7774ed96c191bc130e85` on 23 December 2026 at 12:54:49 UTC. Both workflow jobs passed, and the public `revision.json` matches the workflow SHA. The deployment job supplied the public URL. All eight served build files matched the audited local build byte-for-byte. [Public demo](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/) · [Served revision](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/revision.json) · [Workflow run](https://github.com/hamzyas53/Multi-Agent-Travel-Planner/actions/runs/51337141698) · [Deployment job](https://github.com/hamzyas53/Multi-Agent-Travel-Planner/actions/runs/51337141698/job/158599257648)
+**Current release:** `d83b3eb849c88833311ba2f27c3796eea75e821b`, published on 23 December 2026. Both workflow jobs passed, and `revision.json` matches the workflow commit. A signed-out check at 23:30 UTC passed all five scenarios, including one real AI plan. [Workflow run](https://github.com/hamzyas53/Multi-Agent-Travel-Planner/actions/runs/51463809136) · [Served revision](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/revision.json) · [Repeat the check](runbook.md#check-the-published-site)
 
-A signed-out check of the same revision passed again on 23 December 2026 at 20:28 UTC. It covered planning, editing, approval, storage, live weather and exchange rates, the simulated workflow and the mobile layout. The Phase 8 source still builds the same eight files, so it needed no new release. [Repeat the check](runbook.md#check-the-published-site)
+**Previous release:** `4835bf255eec4fa2daec7774ed96c191bc130e85`, published the same day before live AI. It is the rollback target. [Phase 7 handoff](phase-7-handoff.md)
 
 The live AI function is deployed separately. [Live AI setup](live-ai-setup.md)
 
