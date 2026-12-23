@@ -6,6 +6,10 @@ The release serves a React and Vite build from GitHub Pages. The browser runs lo
 
 GitHub Pages published `4835bf255eec4fa2daec7774ed96c191bc130e85` on 23 December 2026 at 12:54:49 UTC. Both workflow jobs passed, and the public `revision.json` matches the workflow SHA. The deployment job supplied the public URL. All eight served build files matched the audited local build byte-for-byte. [Public demo](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/) · [Served revision](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/revision.json) · [Workflow run](https://github.com/hamzyas53/Multi-Agent-Travel-Planner/actions/runs/51337141698) · [Deployment job](https://github.com/hamzyas53/Multi-Agent-Travel-Planner/actions/runs/51337141698/job/158599257648)
 
+A signed-out check of the same revision passed again on 23 December 2026 at 20:28 UTC. It covered planning, editing, approval, storage, live weather and exchange rates, the simulated workflow and the mobile layout. The Phase 8 source still builds the same eight files, so it needed no new release. [Repeat the check](runbook.md#check-the-published-site)
+
+The live AI function is deployed separately. [Live AI setup](live-ai-setup.md)
+
 ## Production build
 
 With Node **26.13.1** and npm **11.20.0**, run these commands at the repository root.

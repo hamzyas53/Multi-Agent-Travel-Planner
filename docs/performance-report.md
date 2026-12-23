@@ -1,4 +1,6 @@
-# Phase 6 performance report
+# Performance report
+
+Phase 6 took the bundle and Chrome measurements. Phase 8 repeated the Node measurements on 23 December 2026, because it regenerated the evaluation results. The live AI change adds a small script that loads only in that mode, and does not change the Phase 6 measurements below. Live AI timings are in the evaluation report. [Final evaluation report](evaluation-report.md)
 
 Measured on Windows 11 x64, build 22631, with an AMD Ryzen 5 3500U, eight logical CPUs, Node 26.13.1, npm 11.20.0, and Chrome 159.0.8154.113. All numbers are application measurements for local data and synthetic fixtures. Live public-data latency and model inference were not measured.
 
@@ -18,11 +20,11 @@ The graph chunk remains the largest download. The main page keeps it lazy, and g
 
 | Operation                                       |   n | p50 (ms) | p95 (ms) |
 | ----------------------------------------------- | --: | -------: | -------: |
-| Rule-based planning                             |  50 |     4.33 |     6.57 |
-| Fixture LangGraph                               |  50 |     8.02 |    12.27 |
-| Catalog search                                  |  50 |    0.186 |    0.206 |
-| Minor-unit budget calculation                   |  50 |    0.041 |    0.053 |
-| Constraint validation with budget recomputation |  50 |    0.786 |    1.053 |
+| Rule-based planning                             |  50 |     4.85 |    12.52 |
+| Fixture LangGraph                               |  50 |     9.19 |    17.01 |
+| Catalog search                                  |  50 |    0.242 |    0.511 |
+| Minor-unit budget calculation                   |  50 |    0.044 |    0.050 |
+| Constraint validation with budget recomputation |  50 |    0.871 |    2.512 |
 
 Both warm planner p50 values are below the proposed **1,000 ms** target. See [the evaluation JSON](../evaluation/results/v1.json) for all samples and measured split results.
 

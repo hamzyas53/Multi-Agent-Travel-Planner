@@ -36,3 +36,17 @@ The static check scanned 116 project text files and six built files for common p
 The browser origin is the trust boundary for local approval. A script with full same-origin execution, a browser extension with storage access, or direct modification of browser records can alter local data. Revalidation detects inconsistent schedules, budgets and evidence. IndexedDB does not authenticate the human act behind a syntactically valid approval record. A portable import always strips approval.
 
 External data availability and venue hours are outside the fixture evidence. Storage may be denied or evicted. An adapter that ignores its abort signal can continue its own work after the app stops waiting. Public-data requests retain their own short timeouts and bounded retry. Before any public release, verify the actual hosting origin's headers and deployment settings. Hosted inference adds separate eligibility, quotas, privacy and signed-out checks.
+
+## Live AI addition
+
+Live AI was added on 23 December 2026. The review above predates it.
+
+| Risk                   | Control                                                                                           | Evidence                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Key exposure           | The Groq key is stored only in Supabase secrets. Responses and logs omit provider details         | Function tests, scan of the built site                  |
+| Use as a free chatbot  | Requests accept only known IDs, enums, dates and numbers. The model can return only IDs and enums | Tests refuse prompts, other models and invented places  |
+| Overuse                | A Postgres row lock enforces 60 calls a day and 600 a month                                       | 12 concurrent requests on local PostgreSQL              |
+| Direct database access | Visitors' roles cannot read the limit or reserve a call                                           | Local test, and permissions checked on the live project |
+| Bad model output       | The same schema, grounding, validation and budget checks as every other plan                      | Live agent tests and seven live trips                   |
+
+A script can fake the allowed origin and use up the day's shared calls. That stops live AI until the next day (UTC). The other modes keep working. Trip settings are processed by Supabase and Groq when a visitor chooses live AI, and the form says so.

@@ -1,39 +1,118 @@
 # Multi-Agent Travel Planner
 
-A browser-first workspace for short trips to Istanbul, Budapest, Naples, Athens, Zurich and Paris. It builds day-by-day schedules from 156 catalog entries, calculates a party budget, and lets you revise and approve the result. Planning and saved itineraries work without an account.
+A browser app that plans short city trips, checks every plan against hard rules and a budget, and waits for a person to approve the result. It covers Istanbul, Budapest, Naples, Athens, Zurich and Paris.
 
-[Open the public demo](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/) · [Phase 7 release verification](docs/phase-7-handoff.md)
+**[Try the live demo](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/)**. It needs no account. The site was last checked signed out on 23 December 2026, serving revision `4835bf2`.
+
+![A two-day Paris itinerary awaiting approval, with a party budget and validation results](docs/images/portfolio/itinerary.png)
+
+> **How AI is used.** In **Live AI agents** mode, two agent roles are answered by GPT-OSS 20B on Groq, through a small Supabase function. **Rule-based planning** uses no AI. **Simulated agent workflow** replays local fixtures so the recovery steps can be shown on demand. All three pass the same validation, budget and approval code.
+
+| Status      | Parts                                                                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Implemented | Live AI agents, rule-based planner, LangGraph routing, tools, validation, budget, editing, approval, saved trips, import and export, execution timeline |
+| Simulated   | The simulated mode's coordinator, itinerary and repair replies                                                                                          |
+| Pending     | A recorded replay of a real model run, understanding free-text requests, a usefulness study with people                                                 |
+
+## The problem
+
+Planning a short trip means combining places, dates, weather, prices and exchange rates from separate sources. A language model can write a convincing plan with an invented attraction or a wrong total. This project explores the opposite approach: agents may propose, and ordinary code decides what is acceptable.
+
+## Features
+
+- **Trip setup** with dates or duration, party size, interests, pace, budget and included expenses.
+- **Day-by-day itineraries** built from 156 catalog places with source links and alternatives.
+- **Party budget** as a range, with unknown prices listed and never guessed.
+- **Weather and exchange rates** from public services when you opt in, with source and retrieval time.
+- **Editing** to swap, reorder or remove visits, rebuild a day or change the trip. Each edit is checked again.
+- **Approval** tied to one exact revision. A plan with unknown costs cannot be approved.
+- **Saved trips** in your browser, plus JSON export and import and a print layout.
+- **Execution timeline** showing each step, tool, duration and failure.
+
+| Weather and exchange-rate evidence                                                                                                       | Execution timeline (simulated agents)                                                                                                                         |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Paris days with Open-Meteo forecasts and a US dollar budget converted at a Frankfurter rate](docs/images/portfolio/weather-and-fx.png) | ![Timeline of a simulated run where the draft and its repair are rejected and the rule-based fallback succeeds](docs/images/portfolio/execution-timeline.png) |
+
+More screenshots: [trip setup](docs/images/portfolio/trip-setup.png), [budget and validation](docs/images/portfolio/budget-and-validation.png), [editing](docs/images/portfolio/human-edit.png), [saved trips](docs/images/portfolio/saved-itineraries.png) and [mobile](docs/images/portfolio/mobile.png).
+
+## Technology
+
+React 19, strict TypeScript, Vite, Zod and LangGraph (`@langchain/langgraph/web`), running in the browser. A Supabase function calls Groq for live AI. IndexedDB stores saved trips. Vitest and Playwright run the tests. GitHub Actions checks the code and publishes to GitHub Pages.
+
+## Architecture
+
+The site is static. React holds the workspace state and calls one of the planners. All of them share the same tools, validator and budget calculator, so AI plans get no easier path to approval. Live AI adds one Supabase function, which holds the Groq key and enforces a shared usage limit. See the [system, workflow and deployment diagrams](docs/architecture.md).
+
+### Orchestration
+
+```mermaid
+flowchart LR
+  Input["Validate input"] --> Coordinator["Coordinator role"]
+  Input -->|"unclear"| Clarify["Ask the visitor"]
+  Coordinator --> Tools["Check and run tools"]
+  Tools --> Itinerary["Itinerary role"]
+  Itinerary --> Validate["Validate and price"]
+  Validate -->|"repairable, once"| Repair["Repair"]
+  Repair --> Validate
+  Validate -->|"still failing"| Fallback["Rule-based fallback"]
+  Validate -->|"passed"| Review["Human approval"]
+  Fallback --> Review
+  Review --> Save[("Saved in browser")]
+```
+
+A run is limited to three agent calls, six tool executions, one repair and 60 seconds.
+
+### Deterministic tools
+
+The coordinator can only request tools from a fixed list. Code checks every name and argument before anything runs. The tools resolve a destination, search the catalog, fetch weather, fetch an exchange rate and calculate the budget. Money uses whole minor units, such as cents, so totals are exact.
+
+### Human approval
+
+A finished run stops at "awaiting approval". Approval needs a full schedule, passing rules and a complete budget within the limit. Any edit creates a new revision that needs fresh approval. Imported plans always arrive unapproved.
+
+### Persistent memory
+
+IndexedDB keeps approved plans, one draft and the last 20 run summaries on your device. Saved plans are validated again when reopened. Nothing syncs between browsers.
+
+## Evaluation
+
+The offline evaluation runs 60 fixed synthetic scenarios through the rule-based and simulated modes, with 40 for development and 20 held out. It uses the real catalog and code with fixed weather and exchange-rate responses. The rules are in the [rubric](evaluation/rubric.md), and the full numbers are in the [evaluation report](docs/evaluation-report.md).
+
+| Result (23 December 2026)                        | Rule-based planner | Simulated workflow |
+| ------------------------------------------------ | ------------------ | ------------------ |
+| Feasible trips completed, development / held-out | 18/18, 14/14       | 18/18, 14/14       |
+| Accepted plans passing every hard rule           | 32/32              | 32/32              |
+| Budget matches the independent answer            | 55/55              | 55/55              |
+| Correct tool selection                           | 60/60              | 60/60              |
+| Held-out planning time, median / 95th percentile | 5.7 / 11.6 ms      | 13.0 / 23.4 ms     |
+
+**This table measures the software, not a language model.** The simulated replies come from the rule-based scheduler, so matching scores are expected. None of the completed scenarios counts attraction admission in the budget, because most admission prices are unknown.
+
+### Live AI trials
+
+Seven synthetic trips ran against the real model on 23 December 2026. **All seven ended with a plan ready for approval, and the model planned six of them.** Two of the six needed the one allowed repair. In the seventh, Groq's per-minute limit refused the repair and the rule-based fallback took over. The median time was 5.0 seconds, including weather and exchange-rate requests. The prompts were tuned on some of these trips, so this is an early check and not a benchmark. [Details](docs/evaluation-report.md#live-model-trials)
+
+## Security and guardrails
+
+- Zod schemas check every agent reply, tool result, import and saved record.
+- Agents return place IDs and time slots. Replies that contain prices, totals or links are rejected.
+- Weather and exchange-rate requests go to two fixed services without credentials, and only when you opt in.
+- Live AI sends trip settings and place IDs, never free text. The Groq key stays in Supabase.
+- The website's files contain no secrets.
+- Run history leaves out trip details and prompts.
+
+See the [security review](docs/security-review.md) for the cases tested and the remaining risks.
 
 ## Run locally
 
-Use Node **26.13.1** and npm **11.20.0** from the repository root.
+You need Node **26.13.1** and npm **11.20.0**. No API keys or environment files are required. To run your own copy of live AI, follow the [setup guide](docs/live-ai-setup.md).
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
 npm run dev
 ```
 
-Open the loopback URL printed by Vite. Choose **Paris museum break** under **Try an example**, then select **Build itinerary**. The sample schedules Musée Carnavalet and Petit Palais and estimates **€76–€128** for two travelers. The estimate combines sourced admission for the specified collections with sample food and transport ranges.
-
-![Published Paris itinerary with an approved revision, estimated party budget and catalog-backed day cards](docs/images/phase-7-desktop.png)
-
-## Plan, review and save
-
-1. Set destination, travel dates or duration, party size, interests and pace. Choose a budget currency and included expenses. Supply optional estimates for food, local transport, accommodation and flights.
-2. Build an itinerary. Inspect local time slots, sources, weather coverage, unknown prices, budget ranges and the **How this plan was built** timeline.
-3. Remove, swap or reorder visits, rebuild a day, or apply updated trip constraints. Changing city, dates or pace requires rebuilding the trip. Every accepted edit creates a pending revision and recalculates budget and validation.
-4. Select **Approve revision** when the schedule is complete and the estimate fits the budget. Then select **Save itinerary**. Reopen or delete saved revisions in **Saved itineraries**, or save and restore one pending draft checkpoint.
-5. Use **Export JSON** for a portable copy, or **Print** for a layout tailored to the itinerary. **Import itinerary JSON** validates a version 1 export and opens it as a new draft. Review and approve it again before saving.
-6. Open **Recent local runs** in **Saved itineraries** to review, export or clear the browser's 20-run monitoring history.
-
-## Execution modes
-
-| Mode                     | Behavior                                                                                                                                                                                                                       |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Rule-based planning      | Runs the local catalog, schedule builder, budget calculator and validator. Optional public lookups use Open-Meteo and Frankfurter when eligible. With lookups off, the planner can run after page load without network access. |
-| Simulated agent workflow | Runs local fixture replies through the browser LangGraph coordinator, tool selection, schedule validation and repair or fallback. The timeline measures local execution events. This mode uses no model inference.             |
-
-![Published mobile execution timeline labeled as a simulated agent workflow with fixture replies](docs/images/phase-7-mobile.png)
+Open the address Vite prints, choose **Paris museum break** under **Try an example**, and select **Build itinerary**. The estimate should read **€76.00–€128.00** for two travelers.
 
 ## Checks
 
@@ -47,17 +126,39 @@ npm run test:browser
 npm run evaluate
 ```
 
-The browser suite uses an installed Google Chrome and the pinned Playwright package from the root lockfile. It starts loopback development and preview servers, checks the production build under a project subpath, and intercepts public-data requests. The evaluation command scores 40 development and 20 held-out synthetic scenarios in both execution modes. It writes local JSON results and a summary. Routine CI runs the same evaluation checks as part of the test suite.
+There are 209 automated tests and 12 Chrome workflows. Core planning, validation and budget code has 99.23% line and 96.1% branch coverage. The browser suite needs Google Chrome and a finished build. `npm run evaluate` rewrites the files in `evaluation/results/`. To check the published site instead, run `node tests/browser/release.mjs`.
 
-## Deploy
+## Deployment
 
-On the approved public GitHub repository, select **GitHub Actions** under **Settings → Pages → Source**. In **Actions → Planner quality checks**, manually run the workflow on the default branch to publish a checked `dist/` artifact. Use the deployment job's URL and `revision.json` to verify the release. The [deployment guide](docs/deployment.md) covers configuration and evidence. The [runbook](docs/runbook.md) covers recovery and rollback.
+Every push runs the checks. Publishing is a manual run of the same workflow on the default branch, which uploads only `dist/` to GitHub Pages with a revision marker. See the [deployment guide](docs/deployment.md) and [runbook](docs/runbook.md).
 
-## Limits and data handling
+## Known limitations
 
-- Travel times and venue hours are unknown. The planner uses approximate geographic grouping and estimated visit durations. Some admissions have scoped source prices. Many remain unknown.
-- Forecasts have date limits and timestamps. Cross-currency estimates require usable reference rates. An incomplete budget blocks approval.
-- Saved revisions and the draft checkpoint are tied to the browser and origin. Browser storage can be denied or cleared. Export a JSON copy to keep it independently. Imported public-data snapshots are discarded and current costs are recalculated.
-- Hosted inference and genuine recorded replay are outstanding under the original project scope. The static portfolio uses local execution and optional credential-free public data requests.
+- Live AI has only been tried on a few synthetic trips. It is limited to 60 model calls a day for all visitors, and Groq's free per-minute limit can refuse busy periods.
+- Only 7 of 156 places have a sourced admission price. If **Activities** is included in the budget, most plans stay incomplete and cannot be approved. In a test of 360 trips with a very high budget, 8 could be approved with admissions included, and all 360 could without them.
+- Opening hours, routes and travel times are unknown. The planner groups places by approximate distance.
+- Trip requests use a form. Free text is not interpreted.
+- Weather covers only the next 16 days. Weather and exchange rates depend on free services with no guarantee.
+- Trips live in one browser and can be lost if its storage is cleared. Export a JSON copy to keep one.
+- Only Chrome has been tested.
 
-[Phase 6 handoff](docs/phase-6-handoff.md) · [Evaluation results](evaluation/results/summary.md) · [Monitoring](docs/monitoring.md) · [Phase 5 handoff](docs/phase-5-handoff.md) · [Architecture](docs/architecture.md) · [Decisions](docs/decisions.md) · [Catalog provenance](data/provenance.md) · [Phase 0 report](docs/phase-0-report.md)
+## Possible improvements
+
+- Evaluate the live agents on a new held-out set and compare them with the rule-based planner.
+- Source more admission prices and opening hours.
+- Ask people to rate usefulness and time the same task done by hand.
+- Interpret free-text requests.
+
+## Data and attribution
+
+- **Places:** [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) (CC0), with seven admission prices from official venue pages. [Provenance](data/provenance.md)
+- **Weather:** [Open-Meteo](https://open-meteo.com/), CC BY 4.0, non-commercial use.
+- **Exchange rates:** [Frankfurter](https://frankfurter.dev/) reference rates.
+- **Ideas:** the travel examples in [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) informed the split into roles. No code was copied.
+- **Dependencies:** licenses ship with the site in [third-party-licenses.md](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/third-party-licenses.md).
+
+This repository has no license yet, so default copyright applies.
+
+## Project documents
+
+[Architecture](docs/architecture.md) · [Evaluation report](docs/evaluation-report.md) · [Demo script](docs/demo-script.md) · [Final report](docs/final-project-report.md) · [Decisions](docs/decisions.md) · [Interview preparation](docs/interview-preparation.md) · [Portfolio summary](docs/portfolio-summary.md)
