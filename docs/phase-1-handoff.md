@@ -52,7 +52,7 @@ The TypeScript ESLint peer range requires TypeScript below 6.1. Phase 0 retains 
 
 ## Graphify
 
-- [Graph report](../graphify-out/phase-1/GRAPH_REPORT.md), [graph JSON](../graphify-out/phase-1/graph.json), [interactive HTML](../graphify-out/phase-1/graph.html)
+- Graph report (local only, `graphify-out/phase-1/GRAPH_REPORT.md`), graph JSON (local only, `graphify-out/phase-1/graph.json`), interactive HTML (local only, `graphify-out/phase-1/graph.html`)
 - Source revision `008b5ab3005c117db37059c87fae422d6b742fb7`. The graph report was updated on **2026-12-23 at 01:00:12 UTC**. The later handoff commit adds only this Markdown file, outside the code-only corpus.
 - Graphify 0.9.132 used local AST extraction across 22 code files. The final graph has 202 nodes, 380 edges and eight communities, with zero model tokens. Post-build diagnostics found no missing or dangling endpoints, duplicate endpoint pairs or self-loops.
 - The installed launcher could not resolve its runtime. The workspace-local Python package recovered in Phase 0 ran `python -m graphify extract . --code-only --no-gitignore`, `python -m graphify cluster-only . --no-label` and `python -m graphify diagnose multigraph --graph graphify-out/phase-1/graph.json --max-examples 3`. Automatic skill refresh and model naming were disabled. The final extraction used `.graphifyignore` because the sandbox denies reads of the global Git ignore file.

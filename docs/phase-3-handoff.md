@@ -81,7 +81,7 @@ Median **24.55 ms**, nearest-rank p95 **140.14 ms**, range **0.58–140.14 ms** 
 
 ## Graphify and Ponytail review
 
-[Local Graphify report](../graphify-out/phase-3/GRAPH_REPORT.md) · [Graph JSON](../graphify-out/phase-3/graph.json) · [Source snapshot](../graphify-out/phase-3/source-snapshot.json)
+Local Graphify report (local only, `graphify-out/phase-3/GRAPH_REPORT.md`) · Graph JSON (local only, `graphify-out/phase-3/graph.json`) · Source snapshot (local only, `graphify-out/phase-3/source-snapshot.json`)
 
 Graphify 0.9.132 refreshed the local code graph on **2026-12-23 at 01:51:51.250 UTC** from the working tree based on revision `51d4455b80ef361ffe90442c260d80befdd4878b`. The 45-path manifest fingerprint is `bca70c2b0ef40c4bb0ce979551e971d9258fb3bae12fb4435c156b605f4ddd43`. The initial Phase 3 code-only scan reported 44 extraction inputs and six files with no extracted symbols. Those files are covered by source review or Vitest. The graph contains **377 nodes, 920 edges and 11 communities**, with zero model tokens. Post-build diagnostics reported no dangling or missing endpoints, duplicate pairs or self-loops. Automatic skill refresh and model naming were disabled. Generated graph artifacts are Git-ignored.
 

@@ -1,6 +1,8 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+// Preload the lazy LangGraph module so its first load does not count against a test timeout.
+import "../../src/agents/graph";
 import { BudgetPanel } from "../../src/app/PlanDetails";
 import { parseTripFields, tripPresets } from "../../src/app/trip-form";
 import { createWorkflow } from "../../src/app/workflow";

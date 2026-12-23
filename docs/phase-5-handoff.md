@@ -64,11 +64,11 @@ The Phase 5 design follow-up introduced raspberry primary actions, subdued utili
 
 The follow-up passed lint, formatting, strict TypeScript, the Vite production build, **188 Vitest tests**, and **9 Playwright workflows**. Chrome layout checks covered **320, 390, 768, 820, 1024, and 1440 px**. Use these widths for subsequent layout changes and refresh the screenshots when the visible workspace changes.
 
-The design skill's landing-page gate ended at `GATE: FAIL 22 (round 2 of 3)`. Its open findings included full-screen hero, section composition, and decorative visual requirements. The application retains its compact header and visible trip controls. Consult the [local design gate report](../.local/taste-interface-review-20261223-171915/gate.json) for the full findings.
+The design skill's landing-page gate ended at `GATE: FAIL 22 (round 2 of 3)`. Its open findings included full-screen hero, section composition, and decorative visual requirements. The application retains its compact header and visible trip controls. Consult the local design gate report (local only, `.local/taste-interface-review-20261223-171915/gate.json`) for the full findings.
 
 ## Graphify and final review
 
-[Local Graphify report](../graphify-out/phase-5/GRAPH_REPORT.md) · [Interactive graph](../graphify-out/phase-5/graph.html) · [Source snapshot](../graphify-out/phase-5/source-snapshot.json)
+Local Graphify report (local only, `graphify-out/phase-5/GRAPH_REPORT.md`) · Interactive graph (local only, `graphify-out/phase-5/graph.html`) · Source snapshot (local only, `graphify-out/phase-5/source-snapshot.json`)
 
 Graphify **0.9.132** refreshed the ignored Phase 5 graph at **2026-12-23T02:43:01.518Z** from the working tree based on `51d4455b80ef361ffe90442c260d80befdd4878b`. The ordered 60-path source fingerprint is `8025e046ea9af98744402a6805568948b7184fdba1d321adebfe49e4bce1a729`. The scan passed 59 code inputs to AST extraction, seven of which yielded no symbols. The report contains **579 nodes, 1,601 edges and 23 communities** with zero model tokens. Post-build diagnostics found zero missing or dangling endpoints, duplicate endpoint pairs and self-loops. Extraction used `--code-only --no-gitignore` with `.graphifyignore`, `GRAPHIFY_NO_AUTO_REFRESH=1`, `GRAPHIFY_BACKEND=none` and `cluster-only --no-label`. The installed Python interpreter ran the local package because the Graphify launcher failed.
 

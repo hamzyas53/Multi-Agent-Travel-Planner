@@ -53,7 +53,7 @@ The pre-existing working-tree changes from Phases 2–5 remain in place. Phase 0
 
 Graphify **0.9.132** refreshed the code-only graph at **2026-12-23T12:19:46.731Z** using the worktree based on `51d4455b80ef361ffe90442c260d80befdd4878b`. The 69-path source fingerprint is `e727cf5404f9559ce3075713c6ed6fc64df6b02eb41bdd650fe88db874b840c1`. Automatic skill refresh and model naming were disabled. The report shows **640 nodes, 1,830 clustered edges and 29 communities**. Extraction and clustering used zero model tokens.
 
-Diagnostics found no missing or dangling endpoints. The extractor recorded one apparent self-call in a test fixture. Source inspection confirms that its similarly named method calls the imported catalog search function. Generated graph artifacts are Git-ignored. [Graph report](../graphify-out/phase-6/GRAPH_REPORT.md) · [Interactive graph](../graphify-out/phase-6/graph.html) · [Source snapshot](../graphify-out/phase-6/source-snapshot.json)
+Diagnostics found no missing or dangling endpoints. The extractor recorded one apparent self-call in a test fixture. Source inspection confirms that its similarly named method calls the imported catalog search function. Generated graph artifacts are Git-ignored. Graph report (local only, `graphify-out/phase-6/GRAPH_REPORT.md`) · Interactive graph (local only, `graphify-out/phase-6/graph.html`) · Source snapshot (local only, `graphify-out/phase-6/source-snapshot.json`)
 
 ## Phase 7 readiness
 
