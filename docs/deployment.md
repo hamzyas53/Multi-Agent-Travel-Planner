@@ -2,6 +2,10 @@
 
 The release serves a React and Vite build from GitHub Pages. The browser runs local planning and the fixture-backed LangGraph simulation. IndexedDB holds visitor itineraries and monitoring on the same origin. Optional lookups go directly to Open-Meteo and Frankfurter from the browser. The Pages artifact contains static files and requires no application server or visitor account. [Architecture](architecture.md) · [Catalog provenance](../data/provenance.md)
 
+## Verified release
+
+GitHub Pages published `4835bf255eec4fa2daec7774ed96c191bc130e85` on 23 December 2026 at 12:54:49 UTC. Both workflow jobs passed, and the public `revision.json` matches the workflow SHA. The deployment job supplied the public URL. All eight served build files matched the audited local build byte-for-byte. [Public demo](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/) · [Served revision](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/revision.json) · [Workflow run](https://github.com/hamzyas53/Multi-Agent-Travel-Planner/actions/runs/51337141698) · [Deployment job](https://github.com/hamzyas53/Multi-Agent-Travel-Planner/actions/runs/51337141698/job/158599257648)
+
 ## Production build
 
 With Node **26.13.1** and npm **11.20.0**, run these commands at the repository root.

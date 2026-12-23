@@ -2,7 +2,7 @@
 
 A browser-first workspace for short trips to Istanbul, Budapest, Naples, Athens, Zurich and Paris. It builds day-by-day schedules from 156 catalog entries, calculates a party budget, and lets you revise and approve the result. Planning and saved itineraries work without an account.
 
-The [Phase 7 handoff](docs/phase-7-handoff.md) tracks the public demo URL and release verification.
+[Open the public demo](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/) · [Phase 7 release verification](docs/phase-7-handoff.md)
 
 ## Run locally
 
@@ -15,7 +15,7 @@ npm run dev
 
 Open the loopback URL printed by Vite. Choose **Paris museum break** under **Try an example**, then select **Build itinerary**. The sample schedules Musée Carnavalet and Petit Palais and estimates **€76–€128** for two travelers. The estimate combines sourced admission for the specified collections with sample food and transport ranges.
 
-![Paris itinerary with revision controls, estimated party budget and catalog-backed day cards](docs/images/phase-5-desktop.png)
+![Published Paris itinerary with an approved revision, estimated party budget and catalog-backed day cards](docs/images/phase-7-desktop.png)
 
 ## Plan, review and save
 
@@ -33,7 +33,7 @@ Open the loopback URL printed by Vite. Choose **Paris museum break** under **Try
 | Rule-based planning      | Runs the local catalog, schedule builder, budget calculator and validator. Optional public lookups use Open-Meteo and Frankfurter when eligible. With lookups off, the planner can run after page load without network access. |
 | Simulated agent workflow | Runs local fixture replies through the browser LangGraph coordinator, tool selection, schedule validation and repair or fallback. The timeline measures local execution events. This mode uses no model inference.             |
 
-![Mobile workspace displaying a rule-based fallback result from the simulated workflow](docs/images/phase-5-mobile.png)
+![Published mobile execution timeline labeled as a simulated agent workflow with fixture replies](docs/images/phase-7-mobile.png)
 
 ## Checks
 
