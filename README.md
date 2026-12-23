@@ -2,7 +2,7 @@
 
 A browser app that plans short city trips, checks every plan against hard rules and a budget, and waits for a person to approve the result. It covers Istanbul, Budapest, Naples, Athens, Zurich and Paris.
 
-**[Try the live demo](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/)**. It needs no account. The site was last checked signed out on 23 December 2026, serving revision `4835bf2`.
+**[Try the live demo](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/)**. It needs no account. The site was last checked signed out on 23 December 2026, including one real AI plan, serving revision `d83b3eb`.
 
 ![A two-day Paris itinerary awaiting approval, with a party budget and validation results](docs/images/portfolio/itinerary.png)
 
@@ -29,11 +29,11 @@ Planning a short trip means combining places, dates, weather, prices and exchang
 - **Saved trips** in your browser, plus JSON export and import and a print layout.
 - **Execution timeline** showing each step, tool, duration and failure.
 
-| Weather and exchange-rate evidence                                                                                                       | Execution timeline (simulated agents)                                                                                                                         |
-| ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![Paris days with Open-Meteo forecasts and a US dollar budget converted at a Frankfurter rate](docs/images/portfolio/weather-and-fx.png) | ![Timeline of a simulated run where the draft and its repair are rejected and the rule-based fallback succeeds](docs/images/portfolio/execution-timeline.png) |
+| Weather and exchange-rate evidence                                                                                                       | Execution timeline (live AI agents)                                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ![Paris days with Open-Meteo forecasts and a US dollar budget converted at a Frankfurter rate](docs/images/portfolio/weather-and-fx.png) | ![Timeline of a live run where the AI coordinator and itinerary roles succeed and code validates the plan](docs/images/portfolio/live-ai-timeline.png) |
 
-More screenshots: [trip setup](docs/images/portfolio/trip-setup.png), [budget and validation](docs/images/portfolio/budget-and-validation.png), [editing](docs/images/portfolio/human-edit.png), [saved trips](docs/images/portfolio/saved-itineraries.png) and [mobile](docs/images/portfolio/mobile.png).
+More screenshots: [trip setup](docs/images/portfolio/trip-setup.png), [budget and validation](docs/images/portfolio/budget-and-validation.png), [editing](docs/images/portfolio/human-edit.png), [saved trips](docs/images/portfolio/saved-itineraries.png), [mobile](docs/images/portfolio/mobile.png) and a [simulated failure with fallback](docs/images/portfolio/execution-timeline.png).
 
 ## Technology
 

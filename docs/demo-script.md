@@ -1,6 +1,6 @@
 # Demo script
 
-Steps 1 to 7 take two to three minutes, and live AI adds about 25 seconds. The demo runs on the [live site](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/). Steps 1 to 7 were run against the published site on 23 December 2026.
+Steps 1 to 7 take two to three minutes, and live AI adds about 25 seconds. The demo runs on the [live site](https://hamzyas53.github.io/Multi-Agent-Travel-Planner/). Steps 1 to 7, and one live AI plan, were run against the published site on 23 December 2026. Before a demo, follow the [live AI checklist](live-ai-setup.md#keep-it-on-and-check-before-a-demo).
 
 **Say this early:** "This demo has three modes: live AI, plain rules, and a simulation I use to show failures. They all go through the same checks."
 
