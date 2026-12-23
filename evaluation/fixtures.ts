@@ -1,6 +1,6 @@
 import {
   simulatedAgents,
-  type SimulatedAgents,
+  type AgentRoles,
 } from "../src/agents/simulated-fixtures";
 import type { PlannerTools } from "../src/planner/coordinator";
 import { itineraryResponseSchema } from "../src/schemas/planner";
@@ -85,7 +85,7 @@ export function fixtureTools(scenario: Scenario) {
 
 export function fixtureAgents(
   kind: Scenario["fixture"]["agent"],
-): Partial<SimulatedAgents> {
+): Partial<AgentRoles> {
   if (!kind) return {};
   return {
     itinerary(input, signal) {

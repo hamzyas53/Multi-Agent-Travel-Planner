@@ -1,8 +1,28 @@
-import { sampleTrip } from "../../src/agents/fixtures";
 import type { z } from "zod";
 import type { itineraryDraftSchema } from "../../src/schemas/itinerary";
 import type { TripState } from "../../src/schemas/run";
-import type { confirmedTripSchema } from "../../src/schemas/trip";
+import type { confirmedTripSchema, TripRequest } from "../../src/schemas/trip";
+
+export const sampleTrip = {
+  kind: "structured",
+  constraints: {
+    cityId: "athens",
+    schedule: {
+      kind: "dates",
+      dates: { startDate: "2027-04-12", endDate: "2027-04-15" },
+    },
+    partySize: 2,
+    preferences: {
+      interests: ["museum", "park"],
+      pace: "balanced",
+      preferIndoorsInRain: true,
+    },
+    budget: {
+      limit: { currency: "INR", minorUnits: 3_500_000 },
+      includedCategories: ["activities", "food", "local_transport"],
+    },
+  },
+} satisfies TripRequest;
 
 const { schedule, ...details } = sampleTrip.constraints;
 export const confirmedTrip = {

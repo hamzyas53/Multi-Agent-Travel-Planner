@@ -30,7 +30,7 @@ export function summarizeHistory(history: readonly MonitoringRecord[]) {
 }
 
 export function interruptedRun(
-  mode: "guest" | "simulated",
+  mode: "guest" | "simulated" | "live",
   startedAt: string,
   durationMs: number,
   events: RunEvent[],

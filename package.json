@@ -19,7 +19,8 @@
     "test:coverage": "npm test -- --coverage",
     "test:browser": "node --test tests/browser/workspace.test.mjs",
     "evaluate": "vitest run --root . --mode evaluation evaluation/run.test.ts",
-    "build": "vite build"
+    "build": "vite build",
+    "build:function": "vite build --config supabase/vite.config.ts"
   },
   "dependencies": {
     "@langchain/core": "1.5.7",

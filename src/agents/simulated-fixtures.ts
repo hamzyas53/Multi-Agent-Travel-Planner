@@ -23,7 +23,7 @@ type ItineraryInput = {
   coordinates: Destination["coordinates"];
 };
 
-export interface SimulatedAgents {
+export interface AgentRoles {
   coordinator: (input: PlannerInput, signal: AbortSignal) => unknown;
   itinerary: (
     input: ItineraryInput &
@@ -36,7 +36,7 @@ export interface SimulatedAgents {
 }
 
 /** These local replies exercise the contracts and use Phase 3 scheduling as fixture data. */
-export const simulatedAgents: SimulatedAgents = {
+export const simulatedAgents: AgentRoles = {
   coordinator({ trip, destination, remainingDataCalls }) {
     const bases = [...possibleFxBases(trip, destination)];
     const operations: DataOperation[] = [placeSearch(trip)];

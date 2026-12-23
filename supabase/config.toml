@@ -1,0 +1,5 @@
+project_id = "multi-agent-travel-planner"
+
+# Visitors have no account. The function checks the request, the usage limit and the off switch itself.
+[functions.agent-step]
+verify_jwt = false

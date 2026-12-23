@@ -1,12 +1,12 @@
 import { isDeepStrictEqual } from "node:util";
-import { createSimulatedPlanner } from "../src/agents/graph";
+import { createAgentPlanner } from "../src/agents/graph";
 import { planGuest } from "../src/planner/guest";
 import { latencyStats } from "../src/planner/monitoring";
 import { validateItinerary } from "../src/planner/validate";
 import { itineraryDraftSchema } from "../src/schemas/itinerary";
 import {
   runEventSchema,
-  simulatedStateSchema,
+  agentRunStateSchema,
   tripStateSchema,
 } from "../src/schemas/run";
 import { tripDays } from "../src/schemas/trip";
@@ -24,7 +24,7 @@ export async function score(scenario: Scenario, mode: Mode) {
   const run = await (
     mode === "guest"
       ? planGuest(input, tools)
-      : createSimulatedPlanner({
+      : createAgentPlanner({
           tools,
           agents: fixtureAgents(fixture.agent),
         }).run(input)
@@ -69,7 +69,7 @@ export async function score(scenario: Scenario, mode: Mode) {
     (state
       ? (state.mode === "guest"
           ? tripStateSchema
-          : simulatedStateSchema
+          : agentRunStateSchema
         ).safeParse(state).success
       : Boolean(clarified));
   const acquired = Array.from(

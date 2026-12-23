@@ -4,10 +4,10 @@ The same fixed synthetic inputs and public-data fixtures ran through the rule-ba
 
 | Split and mode          | Feasible completion | First-pass agent schema    | Accepted validation | Forecast outside horizon | Tool selection | p50 / p95 (ms) |
 | ----------------------- | ------------------- | -------------------------- | ------------------- | ------------------------ | -------------- | -------------- |
-| development / guest     | 18/18 (100.0%)      | Unavailable (0 applicable) | 18/18 (100.0%)      | 24/24 (100.0%)           | 40/40 (100.0%) | 4.72 / 9.42    |
-| development / simulated | 18/18 (100.0%)      | 74/74 (100.0%)             | 18/18 (100.0%)      | 24/24 (100.0%)           | 40/40 (100.0%) | 12.90 / 18.36  |
-| held-out / guest        | 14/14 (100.0%)      | Unavailable (0 applicable) | 14/14 (100.0%)      | 4/4 (100.0%)             | 20/20 (100.0%) | 5.40 / 8.59    |
-| held-out / simulated    | 14/14 (100.0%)      | 35/36 (97.2%)              | 14/14 (100.0%)      | 4/4 (100.0%)             | 20/20 (100.0%) | 12.67 / 17.22  |
+| development / guest     | 18/18 (100.0%)      | Unavailable (0 applicable) | 18/18 (100.0%)      | 24/24 (100.0%)           | 40/40 (100.0%) | 5.88 / 14.70   |
+| development / simulated | 18/18 (100.0%)      | 74/74 (100.0%)             | 18/18 (100.0%)      | 24/24 (100.0%)           | 40/40 (100.0%) | 15.47 / 24.05  |
+| held-out / guest        | 14/14 (100.0%)      | Unavailable (0 applicable) | 14/14 (100.0%)      | 4/4 (100.0%)             | 20/20 (100.0%) | 5.74 / 11.64   |
+| held-out / simulated    | 14/14 (100.0%)      | 35/36 (97.2%)              | 14/14 (100.0%)      | 4/4 (100.0%)             | 20/20 (100.0%) | 12.96 / 23.38  |
 
 | Split and mode          | Complete | Partial | Rejected | Clarification | Unexpected failure | Invalid output |
 | ----------------------- | -------- | ------- | -------- | ------------- | ------------------ | -------------- |

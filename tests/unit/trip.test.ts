@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sampleTrip } from "../../src/agents/fixtures";
+import { sampleTrip } from "../fixtures/trip";
 import {
   cityIdSchema,
   confirmedTripSchema,

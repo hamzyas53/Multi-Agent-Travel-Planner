@@ -9,8 +9,6 @@ import { benchmarkBrowser } from "./performance.mjs";
 let browser;
 let dev;
 let production;
-const screenshots = process.env.TRAVEL_CAPTURE_SCREENSHOTS === "1";
-const screenshotDir = new URL("../../docs/images/", import.meta.url);
 const publicWeather = "https://api.open-meteo.com/**";
 const projectPath = "/planner-release-probe/";
 
@@ -28,7 +26,6 @@ before(async () => {
   });
   browser = await chromium.launch({ channel: "chrome" });
   console.log(`Chrome ${browser.version()}`);
-  if (screenshots) await mkdir(screenshotDir, { recursive: true });
 });
 
 after(async () => {
@@ -245,13 +242,6 @@ test("desktop form validation, full itinerary and print styles", async () => {
       await page.setViewportSize({ width, height: 900 });
       await assertLayout(page);
     }
-    if (screenshots) {
-      await page.setViewportSize({ width: 1440, height: 1280 });
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.screenshot({
-        path: fileURLToPath(new URL("phase-5-desktop.png", screenshotDir)),
-      });
-    }
     await page.emulateMedia({ media: "print" });
     assert.equal(await button(page, "Approve revision").isVisible(), false);
     assert.equal(
@@ -414,15 +404,6 @@ test("simulated clarification and recovery expose actual recorded local events",
     await assertLayout(page);
     await page.setViewportSize({ width: 320, height: 720 });
     await assertLayout(page);
-    await page.setViewportSize({ width: 390, height: 844 });
-    if (screenshots) {
-      await page
-        .locator("#workspace")
-        .evaluate((node) => node.scrollIntoView({ block: "start" }));
-      await page.screenshot({
-        path: fileURLToPath(new URL("phase-5-mobile.png", screenshotDir)),
-      });
-    }
   });
 });
 
@@ -605,6 +586,105 @@ test("a failed simulation bundle leaves rule-based planning available", async ()
     await page.getByLabel("Planning mode").selectOption("guest");
     await button(page, "Build itinerary").click();
     await itinerary(page, "Paris");
+  });
+});
+
+test("live AI plans through the function and explains when it is off", async () => {
+  await withPage({ target: "development" }, async (page) => {
+    const url = "https://project.test/agent-step";
+    const steps = [];
+    let available = true;
+    await page.route("**/live-config.ts*", (route) =>
+      route.fulfill({
+        contentType: "text/javascript",
+        body: `export const liveAgentUrl = "${url}";`,
+      }),
+    );
+    await page.route(url, (route) => {
+      const headers = {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Headers": "content-type",
+      };
+      if (route.request().method() === "OPTIONS")
+        return route.fulfill({ status: 204, headers });
+      const step = route.request().postDataJSON();
+      steps.push(step);
+      if (!available)
+        return route.fulfill({
+          status: 503,
+          headers,
+          json: { error: "disabled" },
+        });
+      const { cityId, dates } = step.trip;
+      const slot = (placeId) => [
+        { placeId, startTime: "10:30", endTime: "12:00" },
+      ];
+      const reply =
+        step.role === "coordinator"
+          ? {
+              role: "coordinator",
+              decision: {
+                kind: "select_tools",
+                operations: [
+                  {
+                    name: "search_places",
+                    args: { cityId, categories: [], limit: 30 },
+                  },
+                ],
+              },
+            }
+          : {
+              role: "itinerary",
+              operation: step.operation,
+              proposal: {
+                cityId,
+                days: [
+                  { date: dates.startDate, slots: slot("Q820892") },
+                  { date: dates.endDate, slots: slot("Q640447") },
+                ],
+                tradeOff: "pace_windows",
+                weatherDates: [],
+                fxPairs: [],
+                uncertainties: ["unverified_hours"],
+              },
+            };
+      return route.fulfill({
+        headers,
+        json: {
+          reply,
+          model: "openai/gpt-oss-20b",
+          usage: { inputTokens: 10, outputTokens: 5 },
+        },
+      });
+    });
+    await page.reload();
+    await page.getByLabel("Planning mode").selectOption("live");
+    await assertLayout(page);
+    await button(page, "Plan with AI").click();
+    await itinerary(page, "Paris");
+    await visible(text(page, "Itinerary ready for review."));
+    assert.equal(await page.getByText("10:30–12:00").count(), 2);
+    assert.deepEqual(
+      steps.map(({ role }) => role),
+      ["coordinator", "itinerary"],
+    );
+    await page.locator("#timeline summary").click();
+    await visible(text(page, "Live AI agents").last());
+    await visible(page.getByText("AI itinerary_v4").first());
+    assert.equal(await page.getByText("Simulated").count(), 1);
+    await button(page, "Approve revision").click();
+    await visible(text(page, "Approved"));
+
+    available = false;
+    await page.reload();
+    await page.getByLabel("Planning mode").selectOption("live");
+    await button(page, "Plan with AI").click();
+    await visible(
+      text(
+        page,
+        "Live AI is unavailable or its daily limit was reached. Choose Rule-based planning to continue.",
+      ),
+    );
   });
 });
 

@@ -11,6 +11,8 @@ graphify-out/
 .codex/
 .npmrc
 coverage/
+supabase/functions/
+supabase/.temp/
 *.tsbuildinfo
 *.log
 *.har

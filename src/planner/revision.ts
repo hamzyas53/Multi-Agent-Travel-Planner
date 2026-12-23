@@ -3,7 +3,7 @@ import {
   itineraryRevisionSchema,
   savedItinerarySchema,
 } from "../schemas/itinerary";
-import type { SimulatedState, TripState } from "../schemas/run";
+import type { AgentRunState, TripState } from "../schemas/run";
 import { getCity } from "../tools/catalog";
 import {
   requiredFxBases,
@@ -56,7 +56,7 @@ function revise(
 }
 
 export function reviewRun(
-  state: TripState | SimulatedState,
+  state: TripState | AgentRunState,
   previous?: Revision,
 ) {
   if (state.candidate && state.confirmedTrip)

@@ -10,6 +10,9 @@ export const promptVersionSchema = z.enum([
   "planner_v1",
   "itinerary_v1",
   "repair_v1",
+  "planner_v4",
+  "itinerary_v4",
+  "repair_v4",
 ]);
 
 export const clarificationRequestSchema = z.strictObject({

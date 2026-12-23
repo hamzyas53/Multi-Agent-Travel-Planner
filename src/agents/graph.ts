@@ -6,13 +6,12 @@ import {
   itineraryResponseSchema,
   maxAgentAttempts,
   repairResponseSchema,
-  type promptVersionSchema,
 } from "../schemas/planner";
 import {
   executionDeadlineMs,
   runEventSchema,
-  simulatedStateSchema,
-  type SimulatedState,
+  agentRunStateSchema,
+  type AgentRunState,
 } from "../schemas/run";
 import { maxToolExecutions } from "../schemas/tools";
 import {
@@ -37,21 +36,21 @@ import {
   validateToolPlan,
   type Proposal,
 } from "./contracts";
-import { simulatedAgents, type SimulatedAgents } from "./simulated-fixtures";
+import { simulatedAgents, type AgentRoles } from "./simulated-fixtures";
 
 export { executionDeadlineMs } from "../schemas/run";
-const annotation = Annotation.Root({ run: Annotation<SimulatedState>() });
+const annotation = Annotation.Root({ run: Annotation<AgentRunState>() });
 type Event = z.infer<typeof runEventSchema>;
 type ErrorCode = z.infer<typeof errorCodeSchema>;
-type PromptVersion = z.infer<typeof promptVersionSchema>;
 type Mark =
   | Pick<Extract<Event, { status: "succeeded" }>, "outcome" | "reason">
   | { code: ErrorCode };
 type SearchResult = Extract<DataResult, { name: "search_places" }>;
-export type SimulatedRunResult = { state: SimulatedState; events: Event[] };
-type RevisionKey = Pick<SimulatedState, "runId" | "revision">;
+export type AgentRunResult = { state: AgentRunState; events: Event[] };
+type RevisionKey = Pick<AgentRunState, "runId" | "revision">;
 type Options = {
-  agents?: Partial<SimulatedAgents>;
+  mode?: AgentRunState["mode"];
+  agents?: Partial<AgentRoles>;
   tools?: PlannerTools;
   onEvent?: (event: Event) => void;
 };
@@ -60,7 +59,7 @@ const unavailable = () => failure("unavailable_data");
 
 function begin(
   record: (event: Event) => void,
-  run: SimulatedState,
+  run: AgentRunState,
   step: Event["step"],
   tags: Pick<Event, "tool" | "promptVersion"> = {},
 ) {
@@ -89,7 +88,7 @@ function begin(
   };
 }
 
-function ready(run: SimulatedState) {
+function ready(run: AgentRunState) {
   return (
     run.validation?.status === "passed" &&
     run.budget?.status === "within_budget" &&
@@ -99,12 +98,12 @@ function ready(run: SimulatedState) {
 
 async function execute(
   input: unknown,
-  initial: SimulatedState,
+  initial: AgentRunState,
   controller: AbortController,
   options: Options,
   catalogCache: Map<string, SearchResult>,
-  publish: (run: SimulatedState) => void,
-): Promise<SimulatedRunResult> {
+  publish: (run: AgentRunState) => void,
+): Promise<AgentRunResult> {
   const { signal } = controller;
   const deadline = performance.now() + executionDeadlineMs;
   const timer = setTimeout(
@@ -122,6 +121,7 @@ async function execute(
     getWeather: options.tools?.getWeather ?? offlineWeather,
     getFxRate: options.tools?.getFxRate ?? unavailable,
   };
+  const promptVersion = initial.mode === "live" ? "v4" : "v1";
   let latest = initial;
   let confirmed:
     | Extract<ReturnType<typeof processTripInput>, { status: "confirmed" }>
@@ -141,16 +141,16 @@ async function execute(
         ? "cancelled"
         : "invalid_response";
   }
-  function setCurrent(run: SimulatedState) {
+  function setCurrent(run: AgentRunState) {
     latest = run;
     publish(run);
   }
   function node(
     step: Event["step"],
-    act: (run: SimulatedState) => Mark | Promise<Mark>,
-    promptVersion?: PromptVersion,
+    act: (run: AgentRunState) => Mark | Promise<Mark>,
+    role?: "planner" | "itinerary" | "repair",
   ) {
-    return async ({ run }: { run: SimulatedState }) => {
+    return async ({ run }: { run: AgentRunState }) => {
       guard();
       const next = { ...run, stage: step, counters: { ...run.counters } };
       setCurrent(next);
@@ -158,7 +158,7 @@ async function execute(
         record,
         next,
         step,
-        promptVersion ? { promptVersion } : {},
+        role ? { promptVersion: `${role}_${promptVersion}` } : {},
       );
       try {
         const outcome = await act(next);
@@ -172,7 +172,7 @@ async function execute(
     };
   }
 
-  async function invoke(run: SimulatedState, reply: () => unknown) {
+  async function invoke(run: AgentRunState, reply: () => unknown) {
     if (run.counters.agentAttempts >= maxAgentAttempts) return undefined;
     run.counters.agentAttempts++;
     try {
@@ -184,7 +184,7 @@ async function execute(
   }
 
   function calculate(
-    run: SimulatedState,
+    run: AgentRunState,
     args: Parameters<typeof calculateBudget>[0],
   ) {
     guard();
@@ -204,7 +204,7 @@ async function execute(
     return result;
   }
 
-  function check(run: SimulatedState, draft: Draft) {
+  function check(run: AgentRunState, draft: Draft) {
     const checked = validateItinerary(
       draft,
       confirmed!.confirmedTrip,
@@ -221,7 +221,7 @@ async function execute(
   }
 
   async function draft(
-    run: SimulatedState,
+    run: AgentRunState,
     operation: "draft" | "repair",
   ): Promise<Mark> {
     const { confirmedTrip: trip, destination } = confirmed!;
@@ -260,7 +260,7 @@ async function execute(
       raw === undefined ? "unavailable_inference" : "invalid_response";
     run.validation = failedCheck(
       "invalid_schema",
-      "The simulated itinerary reply has an invalid structure.",
+      "The itinerary reply has an invalid structure.",
       parsed.error.issues.some(
         ({ path }) => path[0] === "proposal" && path[1] === "days",
       ),
@@ -333,7 +333,7 @@ async function execute(
           selections = decision.operations;
           return { outcome: "available" };
         },
-        "planner_v1",
+        "planner",
       ),
     )
     .addNode(
@@ -413,7 +413,7 @@ async function execute(
     )
     .addNode(
       "itinerary",
-      node("itinerary", (run) => draft(run, "draft"), "itinerary_v1"),
+      node("itinerary", (run) => draft(run, "draft"), "itinerary"),
     )
     .addNode(
       "validation",
@@ -437,7 +437,7 @@ async function execute(
           run.counters.repairs++;
           return draft(run, "repair");
         },
-        "repair_v1",
+        "repair",
       ),
     )
     .addNode(
@@ -543,10 +543,10 @@ async function execute(
       { recursionLimit: 16 },
     );
     guard();
-    return { state: simulatedStateSchema.parse(run), events };
+    return { state: agentRunStateSchema.parse(run), events };
   } catch {
     const code = stopCode();
-    const state = simulatedStateSchema.parse({
+    const state = agentRunStateSchema.parse({
       ...latest,
       status: code === "cancelled" ? "cancelled" : "failed",
       failure: failure(code),
@@ -560,23 +560,23 @@ async function execute(
 }
 
 /** One in-memory planner per caller. A new revision supersedes the active run. */
-export function createSimulatedPlanner(options: Options = {}) {
+export function createAgentPlanner(options: Options = {}) {
   const catalogCache = new Map<string, SearchResult>();
   let active: AbortController | undefined;
-  let current: SimulatedState | undefined;
+  let current: AgentRunState | undefined;
   let revision = 0;
 
   async function run(
     input: unknown,
     onEvent = options.onEvent,
-  ): Promise<SimulatedRunResult> {
+  ): Promise<AgentRunResult> {
     active?.abort("cancelled");
     const controller = new AbortController();
     active = controller;
-    const state = simulatedStateSchema.parse({
+    const state = agentRunStateSchema.parse({
       runId: crypto.randomUUID(),
       revision: ++revision,
-      mode: "simulated",
+      mode: options.mode ?? "simulated",
       status: "running",
       stage: "input",
       approval: { status: "pending" },
@@ -636,7 +636,7 @@ export function createSimulatedPlanner(options: Options = {}) {
       };
       const finish = begin((event) => events.push(event), approved, "review");
       finish({ outcome: "approved" });
-      current = simulatedStateSchema.parse(approved);
+      current = agentRunStateSchema.parse(approved);
       return structuredClone({ state: current, events });
     },
   };

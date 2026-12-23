@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { arch, cpus, platform, release } from "node:os";
 import { format } from "prettier";
 import { expect, it, vi } from "vitest";
-import { createSimulatedPlanner } from "../src/agents/graph";
+import { createAgentPlanner } from "../src/agents/graph";
 import { placeSearch } from "../src/planner/coordinator";
 import { budgetInputs } from "../src/planner/evidence";
 import { planGuest } from "../src/planner/guest";
@@ -70,7 +70,7 @@ async function benchmark() {
     ...budgetInputs(confirmedTrip, evidence),
   };
   const searchArgs = placeSearch(confirmedTrip).args;
-  const planner = createSimulatedPlanner({ tools });
+  const planner = createAgentPlanner({ tools });
   async function measure(run: () => unknown) {
     for (let i = 0; i < 5; i++) await run();
     const samples = [];
