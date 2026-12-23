@@ -23,3 +23,17 @@ The repair operation uses a separate version and response tag for a full replace
 | Adversarial replies     | Unsupported tools, URL and money fields, malformed arguments, fabricated references and excessive calls were rejected. Repairs reentered validation once. The graph returned a checked fallback or withheld the draft. [Simulation tests](../tests/integration/simulated.test.ts) |
 
 These tests measure schema compatibility, routing and deterministic checks using synthetic responses. They provide no live prompt-following, usefulness, tool-selection accuracy, latency, token usage or inference cost measurement. Future prompt evaluation needs separate held-out inputs, real outputs and human usefulness ratings.
+
+## Versions for live models
+
+Version 1 described the full application contract and was never sent to a model. Later versions ask for a smaller reply that fits Groq's strict schema mode. The server adds the city, dates and coordinates, and limits place IDs to the ones it supplied. The text is in [supabase/prompts.ts](../supabase/prompts.ts). The table gives the SHA-256 of that file.
+
+| Version | SHA-256                                                            | Change                                                                                       | Trips planned by the model |
+| ------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | -------------------------: |
+| v2      | `c5b25d3b5d324c8da50df409cecad0f9985849076ada3ecab5486d99f1e4394f` | First live version                                                                           |   3 of 5, plus one partial |
+| v3      | `d5781bc84614a15ca0274d871f1acc282e357cf5ca7cbf80dc6665a5f762683d` | States the visits needed per day and which places share a site. Used medium reasoning effort |                     4 of 7 |
+| v4      | `8f21c8c6e01eb98d301f7930b6a8a3a899ac5ad6cc270b8f1bd9b7ea19e85bfc` | The model picks a time window and code sets the times. Low reasoning effort                  |                     6 of 7 |
+
+- **v2** scheduled the Acropolis and a monument inside it as two visits, repeated places on a seven-day trip, and left windows empty.
+- **v3** fixed those, but its reasoning used up Groq's free per-minute allowance. Two repairs were refused and one long reply failed. It also gave two visits too little time.
+- **v4** is the current version. The same seven trips were used for v3 and v4, and five of them for v2, so these are tuning results.

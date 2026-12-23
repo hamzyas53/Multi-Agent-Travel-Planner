@@ -13,7 +13,7 @@ import {
   maxHistoryRuns,
   type MonitoringRecord,
   type RunEvent,
-  type SimulatedState,
+  type AgentRunState,
   type TripState,
 } from "../schemas/run";
 import { errorMessage } from "../schemas/errors";
@@ -70,7 +70,7 @@ function App() {
   const recordCancellation = useRef<() => void>(undefined);
   const pendingHistory = useRef(Promise.resolve());
   const storageLock = useRef(false);
-  const simulatedReview = useRef<{ review: Review; state: SimulatedState }>(
+  const agentReview = useRef<{ review: Review; state: AgentRunState }>(
     undefined,
   );
   const importInput = useRef<HTMLInputElement>(null);
@@ -83,7 +83,7 @@ function App() {
   const [publicData, setPublicData] = useState(false);
   const [busy, setBusy] = useState<Mode>();
   const [review, setReview] = useState<Review>();
-  const [partial, setPartial] = useState<TripState | SimulatedState>();
+  const [partial, setPartial] = useState<TripState | AgentRunState>();
   const [runMode, setRunMode] = useState<Mode>("guest");
   const [events, setEvents] = useState<RunEvent[]>([]);
   const [message, setMessage] = useState("");
@@ -196,7 +196,7 @@ function App() {
     setClarifying(false);
     setRunError("");
     setPartial(undefined);
-    simulatedReview.current = undefined;
+    agentReview.current = undefined;
     try {
       const result = await workflow.run(
         parsed.request,
@@ -242,18 +242,24 @@ function App() {
         );
         focusWorkspace();
         if (
-          state?.mode === "simulated" &&
+          state &&
+          state.mode !== "guest" &&
           "status" in state &&
           state.status === "awaiting_review"
         )
-          simulatedReview.current = { review: next, state };
+          agentReview.current = { review: next, state };
       } else if (review) {
         setRunError(
           "Regeneration could not produce a complete itinerary. Your previous revision is still open.",
         );
         setPartial(state);
       } else if (state?.failure) {
-        setRunError(errorMessage(state.failure.error.code));
+        setRunError(
+          mode === "live" &&
+            state.failure.error.code === "unavailable_inference"
+            ? "Live AI is unavailable or its daily limit was reached. Choose Rule-based planning to continue."
+            : errorMessage(state.failure.error.code),
+        );
       } else {
         setPartial(state);
         setRunError(
@@ -348,7 +354,7 @@ function App() {
       );
       return;
     }
-    const original = simulatedReview.current;
+    const original = agentReview.current;
     if (original?.review === review) {
       const approved = workflow.approve(
         original.state.runId,
@@ -389,7 +395,7 @@ function App() {
     setErrors({});
     setEvents([]);
     setClarifying(false);
-    simulatedReview.current = undefined;
+    agentReview.current = undefined;
     focusWorkspace();
   }
 
@@ -853,11 +859,7 @@ function App() {
                   <ul>
                     {history.map((run) => (
                       <li key={run.runId}>
-                        {
-                          modeLabel[
-                            run.mode === "simulated" ? "simulated" : "guest"
-                          ]
-                        }{" "}
+                        {modeLabel[run.mode === "replay" ? "guest" : run.mode]}{" "}
                         · {run.outcome.status} · {run.durationMs} ms
                       </li>
                     ))}

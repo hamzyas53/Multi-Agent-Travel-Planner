@@ -8,6 +8,7 @@ export default tseslint.config(
       "dist/**",
       "graphify-out/**",
       "coverage/**",
+      "supabase/functions/**",
     ],
   },
   ...tseslint.configs.recommended,

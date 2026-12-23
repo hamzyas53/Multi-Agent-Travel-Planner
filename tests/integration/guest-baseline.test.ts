@@ -7,7 +7,7 @@ import {
   runEventSchema,
   tripStateSchema,
 } from "../../src/schemas/run";
-import { cityIdSchema } from "../../src/schemas/trip";
+import { cityIdSchema, interestSchema } from "../../src/schemas/trip";
 import { getCity, searchPlaces } from "../../src/tools/catalog";
 import { createWeatherTool } from "../../src/tools/weather";
 import {
@@ -24,6 +24,54 @@ const localOnly = {
 const budget = guestTrip().constraints.budget;
 
 describe("reproducible guest baseline", () => {
+  it("shows how unknown admission prices limit approvable budgets", async () => {
+    const approvable = { withAdmissions: 0, withoutAdmissions: 0 };
+    for (const cityId of cityIdSchema.options) {
+      const currency = getCity(cityId).localCurrency;
+      const estimate = {
+        currency,
+        per: "person" as const,
+        lowMinorUnits: 100,
+        highMinorUnits: 200,
+      };
+      for (const days of [1, 2, 3, 7])
+        for (const pace of ["relaxed", "balanced", "busy"] as const)
+          for (const interest of interestSchema.options)
+            for (const key of [
+              "withAdmissions",
+              "withoutAdmissions",
+            ] as const) {
+              const { status } = await planGuest(
+                guestTrip({
+                  cityId,
+                  schedule: { kind: "duration", days, startDate: "2027-04-12" },
+                  preferences: {
+                    interests: [interest],
+                    pace,
+                    preferIndoorsInRain: true,
+                  },
+                  budget: {
+                    limit: { currency, minorUnits: 1_000_000_000 },
+                    includedCategories: [
+                      ...(key === "withAdmissions"
+                        ? (["activities"] as const)
+                        : []),
+                      "food",
+                      "local_transport",
+                    ],
+                    dailyFoodEstimate: estimate,
+                    dailyLocalTransportEstimate: estimate,
+                  },
+                }),
+                localOnly,
+              );
+              if (status === "validated") approvable[key]++;
+            }
+    }
+    // Of 360 trips each: seven sourced prices in a 156-place catalog.
+    expect(approvable).toEqual({ withAdmissions: 8, withoutAdmissions: 360 });
+  }, 30_000);
+
   it("measures twelve synthetic trips against the released catalog", async () => {
     const scenarios = cityIdSchema.options.map((cityId, index) => {
       const currency = getCity(cityId).localCurrency;
@@ -143,6 +191,7 @@ describe("reproducible guest baseline", () => {
       });
     }
     console.log("GUEST_BASELINE", JSON.stringify(measured));
+    expect(await submitGuest("{", false)).toMatchObject({ status: "invalid" });
     const planned = await submitGuest(JSON.stringify(base), false);
     if (!("state" in planned))
       throw new Error("The offline example did not plan.");

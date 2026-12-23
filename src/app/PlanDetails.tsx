@@ -44,6 +44,7 @@ const toolLabels: Record<NonNullable<RunEvent["tool"]>, string> = {
 export const modeLabel = {
   guest: "Rule-based planning",
   simulated: "Simulated agent workflow",
+  live: "Live AI agents",
 };
 
 export function eventLabel(event: RunEvent) {
@@ -67,6 +68,12 @@ export function Timeline({ events, mode }: { events: RunEvent[]; mode: Mode }) {
           operations.
         </p>
       )}
+      {mode === "live" && (
+        <p className="muted small">
+          Two agent roles were answered by an AI model through Groq. Code
+          checked every reply.
+        </p>
+      )}
       <ol>
         {events.map((event, index) => (
           <li key={index}>
@@ -75,7 +82,8 @@ export function Timeline({ events, mode }: { events: RunEvent[]; mode: Mode }) {
               {event.promptVersion && (
                 <span className="small muted">
                   {" "}
-                  · Simulated {event.promptVersion}
+                  · {event.mode === "live" ? "AI" : "Simulated"}{" "}
+                  {event.promptVersion}
                 </span>
               )}
               <p>

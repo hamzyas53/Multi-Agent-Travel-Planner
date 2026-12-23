@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { coordinatorFixture, sampleTrip } from "../../src/agents/fixtures";
 import {
   errorCodeSchema,
   errorMessage,
@@ -23,16 +22,34 @@ import {
   draft,
   newRun,
   runId,
+  sampleTrip,
   timestamp,
 } from "../fixtures/trip";
 
 describe("agent response boundaries", () => {
   it("accepts simulated decisions and rejects absent response fields", () => {
-    expect(parseAgentResponse(coordinatorFixture(sampleTrip)).ok).toBe(true);
-    expect(
-      parseAgentResponse(coordinatorFixture({ kind: "text", text: "A trip" }))
-        .ok,
-    ).toBe(true);
+    for (const decision of [
+      {
+        kind: "select_tools",
+        operations: [
+          {
+            name: "search_places",
+            args: { cityId: "athens", categories: ["museum"], limit: 10 },
+          },
+        ],
+      },
+      {
+        kind: "clarify",
+        clarification: {
+          status: "required",
+          fields: ["dates"],
+          question: "Which local dates should the trip use?",
+        },
+      },
+    ])
+      expect(parseAgentResponse({ role: "coordinator", decision }).ok).toBe(
+        true,
+      );
     expect(parseAgentResponse({ role: "coordinator" })).toEqual(
       failure("invalid_response"),
     );

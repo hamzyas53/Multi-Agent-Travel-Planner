@@ -100,9 +100,9 @@ export const runStageSchema = z.enum([
   "review",
   "storage",
 ]);
-export const simulatedStateSchema = workflowStateSchema
+export const agentRunStateSchema = workflowStateSchema
   .safeExtend({
-    mode: z.literal("simulated"),
+    mode: z.enum(["simulated", "live"]),
     status: z.enum([
       "running",
       "awaiting_clarification",
@@ -124,7 +124,7 @@ export const simulatedStateSchema = workflowStateSchema
       (candidate && validation?.status === "passed")
     );
   }, "The run status must agree with its review and validation state.");
-export type SimulatedState = z.infer<typeof simulatedStateSchema>;
+export type AgentRunState = z.infer<typeof agentRunStateSchema>;
 
 const eventFields = {
   runId: runIdSchema,

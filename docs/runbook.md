@@ -12,6 +12,16 @@ Use the pinned Node and npm versions, root lockfile, and installed Chrome. Follo
 | Simulation fails to load         | Switch to **Rule-based planning** and retry after checking that the lazy graph chunk is served. Keep simulation labeled as fixture-backed.                                                       |
 | Saved data is unavailable        | Keep the draft open and use **Export JSON**. Check browser storage settings and the site origin. An import creates a pending revision that needs approval before saving.                         |
 
+## Check the published site
+
+This command opens the public site in signed-out Chrome windows. It checks planning, editing, approval, saving, import and export, live weather and exchange rates, the simulated workflow and the mobile layout. It takes under a minute and makes a few public-data requests with a synthetic trip.
+
+```powershell
+node tests/browser/release.mjs
+```
+
+Pass another address as an argument to check a different deployment. Set `TRAVEL_CAPTURE_SCREENSHOTS` to `1` to replace the images in `docs/images/portfolio/`. CI does not run this check, because it depends on external services.
+
 ## Roll back or disable
 
 1. Find the last verified SHA and run in Actions and Pages deployment history. On a branch, revert the faulty changes with `git revert` and review the resulting tree. Merge the reviewed revert to the default branch and manually run the same release workflow. Keep the commit history intact.

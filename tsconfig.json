@@ -12,5 +12,6 @@
     "noUncheckedIndexedAccess": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "tests", "evaluation", "vite.config.ts"]
+  "exclude": ["supabase/functions"],
+  "include": ["src", "tests", "evaluation", "supabase", "vite.config.ts"]
 }

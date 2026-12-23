@@ -6,6 +6,7 @@ import {
   budgetCategorySchema,
 } from "../schemas/trip";
 import { getCity } from "../tools/catalog";
+import { liveAgentUrl } from "./live-config";
 import { tripPresets, type FieldErrors, type TripFields } from "./trip-form";
 
 export const categoryLabels = {
@@ -24,7 +25,7 @@ const interestLabels = {
 };
 
 export type Scenario = "standard" | "clarification" | "fallback";
-export type Mode = "guest" | "simulated";
+export type Mode = "guest" | "simulated" | "live";
 
 function CurrencyOptions() {
   return currencySchema.options.map((currency) => (
@@ -445,9 +446,16 @@ export function TripForm({
               >
                 <option value="guest">Rule-based planning</option>
                 <option value="simulated">Simulated agent workflow</option>
+                {liveAgentUrl && <option value="live">Live AI agents</option>}
               </select>
             </label>
-            {mode === "guest" ? (
+            {mode === "live" && (
+              <p className="small muted">
+                Sends these trip settings to an AI model on Groq, through
+                Supabase. A shared daily limit applies.
+              </p>
+            )}
+            {mode !== "simulated" ? (
               <label className="option small">
                 <input
                   type="checkbox"
@@ -493,7 +501,9 @@ export function TripForm({
                   ? "Regenerate trip"
                   : mode === "guest"
                     ? "Build itinerary"
-                    : "Run simulation"}
+                    : mode === "live"
+                      ? "Plan with AI"
+                      : "Run simulation"}
           </button>
           {hasReview && (
             <button

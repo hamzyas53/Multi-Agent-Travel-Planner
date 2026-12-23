@@ -1,0 +1,196 @@
+{
+  "executedAt": "2026-12-23T23:16:11.119Z",
+  "runs": [
+    {
+      "trip": "athens, 3 days, balanced, EUR",
+      "status": "awaiting_review",
+      "plannedBy": "rule-based fallback",
+      "fallbackReason": "unavailable_inference",
+      "repairs": 1,
+      "ms": 4956,
+      "usage": {
+        "modelId": "openai/gpt-oss-20b",
+        "promptVersion": "v4",
+        "inputTokens": 3237,
+        "outputTokens": 387
+      },
+      "calls": [
+        {
+          "step": "coordinator",
+          "status": 200,
+          "ms": 2748
+        },
+        {
+          "step": "draft",
+          "status": 200,
+          "ms": 838
+        },
+        {
+          "step": "repair",
+          "status": 429,
+          "ms": 304
+        }
+      ]
+    },
+    {
+      "trip": "budapest, 2 days, busy, USD",
+      "status": "awaiting_review",
+      "plannedBy": "model",
+      "repairs": 0,
+      "ms": 2856,
+      "usage": {
+        "modelId": "openai/gpt-oss-20b",
+        "promptVersion": "v4",
+        "inputTokens": 2820,
+        "outputTokens": 632
+      },
+      "calls": [
+        {
+          "step": "coordinator",
+          "status": 200,
+          "ms": 697
+        },
+        {
+          "step": "draft",
+          "status": 200,
+          "ms": 983
+        }
+      ]
+    },
+    {
+      "trip": "istanbul, 7 days, busy, TRY",
+      "status": "awaiting_review",
+      "plannedBy": "model",
+      "repairs": 0,
+      "ms": 5543,
+      "usage": {
+        "modelId": "openai/gpt-oss-20b",
+        "promptVersion": "v4",
+        "inputTokens": 3233,
+        "outputTokens": 812
+      },
+      "calls": [
+        {
+          "step": "coordinator",
+          "status": 200,
+          "ms": 1975
+        },
+        {
+          "step": "draft",
+          "status": 200,
+          "ms": 1227
+        }
+      ]
+    },
+    {
+      "trip": "naples, 2 days, balanced, EUR",
+      "status": "awaiting_review",
+      "plannedBy": "model",
+      "repairs": 0,
+      "ms": 3425,
+      "usage": {
+        "modelId": "openai/gpt-oss-20b",
+        "promptVersion": "v4",
+        "inputTokens": 2167,
+        "outputTokens": 449
+      },
+      "calls": [
+        {
+          "step": "coordinator",
+          "status": 200,
+          "ms": 1309
+        },
+        {
+          "step": "draft",
+          "status": 200,
+          "ms": 934
+        }
+      ]
+    },
+    {
+      "trip": "zurich, 4 days, relaxed, CHF",
+      "status": "awaiting_review",
+      "plannedBy": "model",
+      "repairs": 0,
+      "ms": 3615,
+      "usage": {
+        "modelId": "openai/gpt-oss-20b",
+        "promptVersion": "v4",
+        "inputTokens": 2872,
+        "outputTokens": 391
+      },
+      "calls": [
+        {
+          "step": "coordinator",
+          "status": 200,
+          "ms": 1847
+        },
+        {
+          "step": "draft",
+          "status": 200,
+          "ms": 933
+        }
+      ]
+    },
+    {
+      "trip": "paris, 5 days, busy, GBP",
+      "status": "awaiting_review",
+      "plannedBy": "model",
+      "repairs": 1,
+      "ms": 5933,
+      "usage": {
+        "modelId": "openai/gpt-oss-20b",
+        "promptVersion": "v4",
+        "inputTokens": 6517,
+        "outputTokens": 1257
+      },
+      "calls": [
+        {
+          "step": "coordinator",
+          "status": 200,
+          "ms": 930
+        },
+        {
+          "step": "draft",
+          "status": 200,
+          "ms": 1387
+        },
+        {
+          "step": "repair",
+          "status": 200,
+          "ms": 2283
+        }
+      ]
+    },
+    {
+      "trip": "athens, 2 days, relaxed, EUR",
+      "status": "awaiting_review",
+      "plannedBy": "model",
+      "repairs": 1,
+      "ms": 6195,
+      "usage": {
+        "modelId": "openai/gpt-oss-20b",
+        "promptVersion": "v4",
+        "inputTokens": 3791,
+        "outputTokens": 575
+      },
+      "calls": [
+        {
+          "step": "coordinator",
+          "status": 200,
+          "ms": 1972
+        },
+        {
+          "step": "draft",
+          "status": 200,
+          "ms": 2484
+        },
+        {
+          "step": "repair",
+          "status": 200,
+          "ms": 1711
+        }
+      ]
+    }
+  ]
+}

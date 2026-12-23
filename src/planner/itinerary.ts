@@ -33,6 +33,10 @@ function clock(minutes: number) {
   return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 }
 
+export function addMinutes(time: string, duration: number) {
+  return clock(minutes(time) + duration);
+}
+
 // Parent-site visits can already include the listed component.
 const sharedSites = [
   ["Q131013", "Q10288", "Q1227044", "Q1328165"],

@@ -1,17 +1,21 @@
-import type { createSimulatedPlanner } from "../agents/graph";
+import type { createAgentPlanner } from "../agents/graph";
+import type { createLiveAgents } from "../agents/live";
 import { planGuest } from "../planner/guest";
 import { waitFor } from "../planner/wait";
 import { failure } from "../schemas/errors";
-import { offlineWeather } from "../tools/weather";
+import { getFxRate } from "../tools/fx";
+import { getWeather, offlineWeather } from "../tools/weather";
 import { monitoringRecordSchema, type RunEvent } from "../schemas/run";
 import type { TripRequest } from "../schemas/trip";
+import { liveAgentUrl } from "./live-config";
 import type { Mode, Scenario } from "./TripForm";
 
 const unavailable = () => failure("unavailable_data");
 
 export function createWorkflow() {
-  let simulator: ReturnType<typeof createSimulatedPlanner> | undefined;
+  let planner: ReturnType<typeof createAgentPlanner> | undefined;
   let lastScenario: Scenario | undefined;
+  let lastMode: Mode | undefined;
 
   async function run(
     request: TripRequest,
@@ -22,7 +26,7 @@ export function createWorkflow() {
     onEvent: (event: RunEvent) => void,
   ) {
     if (mode === "guest") {
-      simulator = undefined;
+      planner = undefined;
       return planGuest(
         request,
         usePublicData
@@ -34,16 +38,30 @@ export function createWorkflow() {
         { signal, onEvent },
       );
     }
-    const { createSimulatedPlanner } = await waitFor(
+    const { createAgentPlanner } = await waitFor(
       () => import("../agents/graph"),
       signal,
     );
     signal.throwIfAborted();
-    if (
-      !simulator ||
+    let live: ReturnType<typeof createLiveAgents> | undefined;
+    if (mode === "live") {
+      const { createLiveAgents } = await waitFor(
+        () => import("../agents/live"),
+        signal,
+      );
+      signal.throwIfAborted();
+      live = createLiveAgents(liveAgentUrl);
+      planner = createAgentPlanner({
+        mode,
+        agents: live.agents,
+        tools: usePublicData ? { getWeather, getFxRate } : undefined,
+      });
+    } else if (
+      !planner ||
+      lastMode !== mode ||
       lastScenario !== scenario ||
       (scenario === "clarification" &&
-        simulator.current()?.status !== "awaiting_clarification")
+        planner.current()?.status !== "awaiting_clarification")
     ) {
       let ask = scenario === "clarification";
       const { simulatedAgents } = await waitFor(
@@ -51,7 +69,7 @@ export function createWorkflow() {
         signal,
       );
       signal.throwIfAborted();
-      simulator = createSimulatedPlanner({
+      planner = createAgentPlanner({
         agents: {
           coordinator: (input, signal) => {
             if (!ask) return simulatedAgents.coordinator(input, signal);
@@ -78,8 +96,9 @@ export function createWorkflow() {
         },
       });
     }
+    lastMode = mode;
     lastScenario = scenario;
-    const runner = simulator;
+    const runner = planner;
     const cancel = () => runner.cancel();
     signal.addEventListener("abort", cancel, { once: true });
     const startedAt = new Date().toISOString();
@@ -123,7 +142,7 @@ export function createWorkflow() {
                       ? "invalid_input"
                       : "unavailable_data"),
                 },
-          usage: null,
+          usage: live?.usage() ?? null,
           events: result.events,
         }),
       };
@@ -135,6 +154,6 @@ export function createWorkflow() {
   return {
     run,
     approve: (runId: string, revision: number) =>
-      simulator?.approve({ runId, revision }),
+      planner?.approve({ runId, revision }),
   };
 }

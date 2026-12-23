@@ -1,29 +1,29 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  createSimulatedPlanner,
+  createAgentPlanner,
   executionDeadlineMs,
 } from "../../src/agents/graph";
 import {
   simulatedAgents,
-  type SimulatedAgents,
+  type AgentRoles,
 } from "../../src/agents/simulated-fixtures";
 import { placeSearch } from "../../src/planner/coordinator";
 import { failure } from "../../src/schemas/errors";
 import { itineraryResponseSchema } from "../../src/schemas/planner";
-import { runEventSchema, simulatedStateSchema } from "../../src/schemas/run";
+import { runEventSchema, agentRunStateSchema } from "../../src/schemas/run";
 import { searchPlaces } from "../../src/tools/catalog";
 import { planGuest } from "../../src/planner/guest";
 import { fixtureWeather, guestTrip } from "../fixtures/guest";
 
 const request = guestTrip();
-const itinerary: SimulatedAgents["itinerary"] = (input, signal) =>
+const itinerary: AgentRoles["itinerary"] = (input, signal) =>
   simulatedAgents.itinerary(input, signal);
 
 function changeDraft(
   change: (
     proposal: ReturnType<typeof itineraryResponseSchema.parse>["proposal"],
   ) => void,
-): SimulatedAgents["itinerary"] {
+): AgentRoles["itinerary"] {
   return (input, signal) => {
     const response = itinerary(input, signal);
     if (input.operation === "repair") return response;
@@ -50,7 +50,7 @@ function deferred<T>() {
 
 describe("Phase 4 simulated workflow", () => {
   it("classifies an unavailable itinerary reply and retains the checked fallback", async () => {
-    const planner = createSimulatedPlanner({
+    const planner = createAgentPlanner({
       agents: {
         itinerary: () => {
           throw new Error("SYNTHETIC_PRIVATE_DETAIL");
@@ -77,7 +77,7 @@ describe("Phase 4 simulated workflow", () => {
   });
 
   it("runs both roles, calculates costs and awaits explicit review of the current revision", async () => {
-    const planner = createSimulatedPlanner({
+    const planner = createAgentPlanner({
       tools: { getWeather: () => failure("unavailable_data") },
     });
     const result = await planner.run(request);
@@ -110,7 +110,7 @@ describe("Phase 4 simulated workflow", () => {
       ),
     ).toBe(true);
     expect(
-      simulatedStateSchema.parse(JSON.parse(JSON.stringify(state))),
+      agentRunStateSchema.parse(JSON.parse(JSON.stringify(state))),
     ).toMatchObject({ status: "awaiting_review" });
     expect(JSON.stringify(state)).not.toContain("originalInput");
     expect(
@@ -150,7 +150,7 @@ describe("Phase 4 simulated workflow", () => {
   });
 
   it("requests clarification and resumes as a fresh revision with its own limits", async () => {
-    const planner = createSimulatedPlanner();
+    const planner = createAgentPlanner();
     const missing = guestTrip({ schedule: { kind: "duration", days: 2 } });
     const first = await planner.run(missing);
     expect(first.state).toMatchObject({
@@ -168,7 +168,7 @@ describe("Phase 4 simulated workflow", () => {
   });
 
   it("honors a coordinator clarification without exposing arbitrary reply text", async () => {
-    const planner = createSimulatedPlanner({
+    const planner = createAgentPlanner({
       agents: {
         coordinator: () => ({
           role: "coordinator",
@@ -220,7 +220,7 @@ describe("Phase 4 simulated workflow", () => {
     ],
   ])("routes %s to input clarification", async (_name, input, field) => {
     const coordinator = vi.fn();
-    const { state, events } = await createSimulatedPlanner({
+    const { state, events } = await createAgentPlanner({
       agents: { coordinator },
     }).run(input);
     expect(state.status).toBe("awaiting_clarification");
@@ -271,7 +271,7 @@ describe("Phase 4 simulated workflow", () => {
     ],
   ])("rejects %s before evidence execution", async (_name, operations) => {
     const search = vi.fn();
-    const { state, events } = await createSimulatedPlanner({
+    const { state, events } = await createAgentPlanner({
       agents: { coordinator: () => toolsReply(operations) },
       tools: { searchPlaces: search },
     }).run(request);
@@ -288,7 +288,7 @@ describe("Phase 4 simulated workflow", () => {
   });
 
   it("rejects destination-mismatched weather and unneeded FX selections", async () => {
-    const coordinator: SimulatedAgents["coordinator"] = ({ trip }) =>
+    const coordinator: AgentRoles["coordinator"] = ({ trip }) =>
       toolsReply([
         placeSearch(trip),
         {
@@ -301,7 +301,7 @@ describe("Phase 4 simulated workflow", () => {
         },
       ]);
     const getWeather = vi.fn();
-    const bad = await createSimulatedPlanner({
+    const bad = await createAgentPlanner({
       agents: { coordinator },
       tools: { getWeather },
     }).run(request);
@@ -316,7 +316,7 @@ describe("Phase 4 simulated workflow", () => {
         limit: { currency: "USD", minorUnits: 10000 },
       },
     });
-    const { state } = await createSimulatedPlanner({
+    const { state } = await createAgentPlanner({
       agents: {
         coordinator: ({ trip }) =>
           toolsReply([
@@ -334,7 +334,7 @@ describe("Phase 4 simulated workflow", () => {
   });
 
   it("uses only normalized rainy weather and publishes a grounded indoor explanation", async () => {
-    const { state } = await createSimulatedPlanner({
+    const { state } = await createAgentPlanner({
       tools: { getWeather: fixtureWeather("paris", 95) },
     }).run(request);
     expect(state.status).toBe("awaiting_review");
@@ -352,7 +352,7 @@ describe("Phase 4 simulated workflow", () => {
         limit: { currency: "INR", minorUnits: 2_000_000 },
       },
     });
-    const { state } = await createSimulatedPlanner({
+    const { state } = await createAgentPlanner({
       tools: { getFxRate: () => failure("rate_limited") },
     }).run(crossCurrency);
     expect(state).toMatchObject({
@@ -378,7 +378,7 @@ describe("Phase 4 simulated workflow", () => {
 
   it("rejects a fabricated tool output and continues with partial evidence", async () => {
     const getWeather = vi.fn();
-    const { state } = await createSimulatedPlanner({
+    const { state } = await createAgentPlanner({
       tools: {
         searchPlaces: () => ({ ok: true, data: [{ id: "Q99999999" }] }),
         getWeather,
@@ -446,7 +446,7 @@ describe("Phase 4 simulated workflow", () => {
     ],
   ])("repairs %s once and revalidates", async (_name, code, adapter) => {
     const repair = vi.fn(adapter);
-    const { state, events } = await createSimulatedPlanner({
+    const { state, events } = await createAgentPlanner({
       agents: { itinerary: repair },
     }).run(request);
     expect(state).toMatchObject({
@@ -473,13 +473,13 @@ describe("Phase 4 simulated workflow", () => {
     const bad = changeDraft((proposal) => {
       proposal.days[0]!.slots[0]!.placeId = "Q99999999";
     });
-    const adapter: SimulatedAgents["itinerary"] = (input, signal) =>
+    const adapter: AgentRoles["itinerary"] = (input, signal) =>
       bad({ ...input, operation: "draft" }, signal);
-    const illegalRepair: SimulatedAgents["itinerary"] = (input, signal) => {
+    const illegalRepair: AgentRoles["itinerary"] = (input, signal) => {
       const reply = itineraryResponseSchema.parse(adapter(input, signal));
       return { ...reply, operation: input.operation };
     };
-    const { state, events } = await createSimulatedPlanner({
+    const { state, events } = await createAgentPlanner({
       agents: { itinerary: illegalRepair },
     }).run(request);
     expect(state).toMatchObject({
@@ -499,13 +499,13 @@ describe("Phase 4 simulated workflow", () => {
   });
 
   it("rejects agent-supplied totals, URLs and unexpected fields before grounding", async () => {
-    const adapter: SimulatedAgents["itinerary"] = (input, signal) => ({
+    const adapter: AgentRoles["itinerary"] = (input, signal) => ({
       ...itineraryResponseSchema.parse(itinerary(input, signal)),
       total: 0,
       url: "https://example.invalid",
       privateReasoning: "Untrusted text",
     });
-    const { state, events } = await createSimulatedPlanner({
+    const { state, events } = await createAgentPlanner({
       agents: { itinerary: adapter },
     }).run(request);
     expect(state).toMatchObject({
@@ -527,7 +527,7 @@ describe("Phase 4 simulated workflow", () => {
         limit: { currency: "EUR", minorUnits: 1 },
       },
     });
-    const planner = createSimulatedPlanner();
+    const planner = createAgentPlanner();
     const { state } = await planner.run(low);
     expect(state).toMatchObject({
       status: "partial",
@@ -551,7 +551,7 @@ describe("Phase 4 simulated workflow", () => {
         limit: { currency: "EUR", minorUnits: 1 },
       },
     });
-    const { state } = await createSimulatedPlanner().run(low);
+    const { state } = await createAgentPlanner().run(low);
     expect(state).toMatchObject({
       status: "partial",
       budget: { status: "incomplete", knownSubtotal: { minorUnits: 7600 } },
@@ -587,7 +587,7 @@ describe("Phase 4 simulated workflow", () => {
       slot.alternativePlaceId = undefined;
       slot.endTime = "13:00";
     });
-    const { state } = await createSimulatedPlanner({
+    const { state } = await createAgentPlanner({
       agents: { itinerary: parisPark },
     }).run(request);
     expect(state).toMatchObject({
@@ -617,7 +617,7 @@ describe("Phase 4 simulated workflow", () => {
       },
     });
     const getFxRate = vi.fn(() => failure("unavailable_data"));
-    const { state, events } = await createSimulatedPlanner({
+    const { state, events } = await createAgentPlanner({
       tools: { getFxRate },
     }).run(multipleCurrencies);
     expect(state.counters.toolExecutions).toBe(6);
@@ -630,7 +630,7 @@ describe("Phase 4 simulated workflow", () => {
 
   it("reuses validated catalog evidence without counting another execution", async () => {
     const search = vi.fn(searchPlaces);
-    const planner = createSimulatedPlanner({ tools: { searchPlaces: search } });
+    const planner = createAgentPlanner({ tools: { searchPlaces: search } });
     const first = await planner.run(request);
     const second = await planner.run(request);
     expect(search).toHaveBeenCalledTimes(1);
@@ -648,7 +648,7 @@ describe("Phase 4 simulated workflow", () => {
     try {
       const entered = deferred<void>();
       const blocked = deferred<unknown>();
-      const planner = createSimulatedPlanner({
+      const planner = createAgentPlanner({
         agents: {
           coordinator: () => {
             entered.resolve();
@@ -683,7 +683,7 @@ describe("Phase 4 simulated workflow", () => {
   it("cancels in-flight tools without committing their late evidence", async () => {
     const entered = deferred<void>();
     const blocked = deferred<unknown>();
-    const planner = createSimulatedPlanner({
+    const planner = createAgentPlanner({
       tools: {
         searchPlaces: () => {
           entered.resolve();
@@ -718,12 +718,12 @@ describe("Phase 4 simulated workflow", () => {
     const entered = deferred<void>();
     const blocked = deferred<unknown>();
     const coordinator = vi
-      .fn<SimulatedAgents["coordinator"]>(simulatedAgents.coordinator)
+      .fn<AgentRoles["coordinator"]>(simulatedAgents.coordinator)
       .mockImplementationOnce(() => {
         entered.resolve();
         return blocked.promise;
       });
-    const planner = createSimulatedPlanner({ agents: { coordinator } });
+    const planner = createAgentPlanner({ agents: { coordinator } });
     const old = planner.run(request);
     await entered.promise;
     const latest = await planner.run(request);

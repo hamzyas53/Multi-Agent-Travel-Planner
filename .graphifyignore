@@ -32,3 +32,5 @@ private-itineraries/
 *-itinerary-r[0-9]*.json
 travel-monitoring.json
 phase-0/
+supabase/functions/
+supabase/.temp/
