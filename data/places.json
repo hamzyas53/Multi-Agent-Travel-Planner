@@ -1,0 +1,4478 @@
+{
+  "version": 1,
+  "places": [
+    {
+      "id": "Q12506",
+      "cityId": "istanbul",
+      "name": "Hagia Sophia",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.008333,
+        "longitude": 28.98
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q12506",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q12506",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2581538356
+      }
+    },
+    {
+      "id": "Q80541",
+      "cityId": "istanbul",
+      "name": "Sultan Ahmed Mosque",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.005385,
+        "longitude": 28.976825
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q80541",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q80541",
+        "retrievedAt": "2026-12-23T01:11:38.964570Z",
+        "revision": 2570335737
+      }
+    },
+    {
+      "id": "Q90801",
+      "cityId": "istanbul",
+      "name": "Rumeli Hisarı",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.084722,
+        "longitude": 29.056111
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q90801",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q90801",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2564790499
+      }
+    },
+    {
+      "id": "Q91274",
+      "cityId": "istanbul",
+      "name": "Galata Tower",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.025632,
+        "longitude": 28.974153
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q91274",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q91274",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2574733301
+      }
+    },
+    {
+      "id": "Q170495",
+      "cityId": "istanbul",
+      "name": "Topkapı Palace",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.013,
+        "longitude": 28.984
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q170495",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q170495",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2555216575
+      }
+    },
+    {
+      "id": "Q176380",
+      "cityId": "istanbul",
+      "name": "Ortaköy Mosque",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.047331,
+        "longitude": 29.026809
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q176380",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q176380",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2564639801
+      }
+    },
+    {
+      "id": "Q178643",
+      "cityId": "istanbul",
+      "name": "Süleymaniye Mosque",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.016111,
+        "longitude": 28.963889
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q178643",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q178643",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2573790940
+      }
+    },
+    {
+      "id": "Q216511",
+      "cityId": "istanbul",
+      "name": "Basilica Cistern",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 41.008404,
+        "longitude": 28.977921
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q216511",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q216511",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2585651298
+      }
+    },
+    {
+      "id": "Q274141",
+      "cityId": "istanbul",
+      "name": "Dolmabahçe Palace",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.039444,
+        "longitude": 29.001667
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q274141",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q274141",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2567639747
+      }
+    },
+    {
+      "id": "Q505954",
+      "cityId": "istanbul",
+      "name": "Grand Bazaar",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 41.010581,
+        "longitude": 28.967933
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q505954",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q505954",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2583861751
+      }
+    },
+    {
+      "id": "Q525939",
+      "cityId": "istanbul",
+      "name": "Turkish and Islamic Arts Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 41.006278,
+        "longitude": 28.974556
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q525939",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q525939",
+        "retrievedAt": "2026-12-23T01:11:38.964570Z",
+        "revision": 2578124189
+      }
+    },
+    {
+      "id": "Q636978",
+      "cityId": "istanbul",
+      "name": "Istanbul Archaeology Museums",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.011669,
+        "longitude": 28.981389
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q636978",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q636978",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2585652047
+      }
+    },
+    {
+      "id": "Q668641",
+      "cityId": "istanbul",
+      "name": "Spice Bazaar",
+      "category": "food",
+      "interests": ["food"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 41.016389,
+        "longitude": 28.970556
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q668641",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q668641",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2554355493
+      }
+    },
+    {
+      "id": "Q794349",
+      "cityId": "istanbul",
+      "name": "Beylerbeyi Palace",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.0426,
+        "longitude": 29.0399
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q794349",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q794349",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2567635196
+      }
+    },
+    {
+      "id": "Q848397",
+      "cityId": "istanbul",
+      "name": "Maiden's Tower",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.021111,
+        "longitude": 29.004167
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q848397",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q848397",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2575152791
+      }
+    },
+    {
+      "id": "Q911734",
+      "cityId": "istanbul",
+      "name": "Yıldız Palace",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.0494,
+        "longitude": 29.0111
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q911734",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q911734",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2564783121
+      }
+    },
+    {
+      "id": "Q956677",
+      "cityId": "istanbul",
+      "name": "Eyüp Sultan Mosque",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 41.047947,
+        "longitude": 28.933786
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q956677",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q956677",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2550153793
+      }
+    },
+    {
+      "id": "Q1463961",
+      "cityId": "istanbul",
+      "name": "İstanbul Modern",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 41.026,
+        "longitude": 28.982944
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1463961",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1463961",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2585650907
+      }
+    },
+    {
+      "id": "Q1560106",
+      "cityId": "istanbul",
+      "name": "Gülhane Park",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 41.012222,
+        "longitude": 28.98
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1560106",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1560106",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2513538958
+      }
+    },
+    {
+      "id": "Q1662392",
+      "cityId": "istanbul",
+      "name": "Pera Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 41.031806,
+        "longitude": 28.975194
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "known",
+        "amount": {
+          "currency": "TRY",
+          "minorUnits": 45000
+        },
+        "basis": "sourced",
+        "per": "person"
+      },
+      "admissionSource": {
+        "kind": "reference",
+        "id": "Q1662392-admission",
+        "name": "Pera Museum",
+        "url": "https://peramuseum.org/visit",
+        "retrievedAt": "2026-12-23T01:16:25.805Z"
+      },
+      "admissionScope": "Standard adult museum ticket",
+      "source": {
+        "kind": "reference",
+        "id": "Q1662392",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1662392",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2585034872
+      }
+    },
+    {
+      "id": "Q1818005",
+      "cityId": "istanbul",
+      "name": "Yıldız Park",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 41.048333,
+        "longitude": 29.015556
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1818005",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1818005",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2569560495
+      }
+    },
+    {
+      "id": "Q3395851",
+      "cityId": "istanbul",
+      "name": "Sakıp Sabancı Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 41.099116,
+        "longitude": 29.053704
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q3395851",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3395851",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2585035568
+      }
+    },
+    {
+      "id": "Q3404565",
+      "cityId": "istanbul",
+      "name": "Rahmi M. Koç Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 41.04227,
+        "longitude": 28.94926
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q3404565",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3404565",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2585656467
+      }
+    },
+    {
+      "id": "Q5185642",
+      "cityId": "istanbul",
+      "name": "Emirgan Park",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 41.108333,
+        "longitude": 29.0525
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q5185642",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q5185642",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2541334603
+      }
+    },
+    {
+      "id": "Q6098591",
+      "cityId": "istanbul",
+      "name": "Maçka Park",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 41.04406,
+        "longitude": 28.99367
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q6098591",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q6098591",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2513970739
+      }
+    },
+    {
+      "id": "Q11787082",
+      "cityId": "istanbul",
+      "name": "Istanbul Naval Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 41.041667,
+        "longitude": 29.005556
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q11787082",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q11787082",
+        "retrievedAt": "2026-12-23T01:09:39.633038Z",
+        "revision": 2578160594
+      }
+    },
+    {
+      "id": "Q11819",
+      "cityId": "budapest",
+      "name": "Hungarian Parliament Building",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.506944,
+        "longitude": 19.045556
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q11819",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q11819",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377343
+      }
+    },
+    {
+      "id": "Q18816",
+      "cityId": "budapest",
+      "name": "Margaret Island",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 47.5275,
+        "longitude": 19.0475
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q18816",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q18816",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377206
+      }
+    },
+    {
+      "id": "Q36833",
+      "cityId": "budapest",
+      "name": "Hungarian State Opera House",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.50278,
+        "longitude": 19.05833
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q36833",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q36833",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377355
+      }
+    },
+    {
+      "id": "Q46313",
+      "cityId": "budapest",
+      "name": "Buda Castle",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.496111,
+        "longitude": 19.039722
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q46313",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q46313",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377366
+      }
+    },
+    {
+      "id": "Q194783",
+      "cityId": "budapest",
+      "name": "Széchenyi thermal bath",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.518333,
+        "longitude": 19.082222
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q194783",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q194783",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2577221338
+      }
+    },
+    {
+      "id": "Q252071",
+      "cityId": "budapest",
+      "name": "Hungarian National Gallery",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.496228,
+        "longitude": 19.039773
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q252071",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q252071",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2575543661
+      }
+    },
+    {
+      "id": "Q299973",
+      "cityId": "budapest",
+      "name": "Heroes' Square",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 47.51528,
+        "longitude": 19.07806
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q299973",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q299973",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377182
+      }
+    },
+    {
+      "id": "Q338665",
+      "cityId": "budapest",
+      "name": "St. Stephen's Basilica",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.500833,
+        "longitude": 19.053889
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q338665",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q338665",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377188
+      }
+    },
+    {
+      "id": "Q372376",
+      "cityId": "budapest",
+      "name": "House of Terror",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.506833,
+        "longitude": 19.065139
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q372376",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q372376",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377274
+      }
+    },
+    {
+      "id": "Q427016",
+      "cityId": "budapest",
+      "name": "City Park",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 47.51389,
+        "longitude": 19.08472
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q427016",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q427016",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377361
+      }
+    },
+    {
+      "id": "Q464845",
+      "cityId": "budapest",
+      "name": "Café Gerbeaud",
+      "category": "food",
+      "interests": ["food"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.496948,
+        "longitude": 19.050224
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q464845",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q464845",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2565733415
+      }
+    },
+    {
+      "id": "Q465534",
+      "cityId": "budapest",
+      "name": "Széchenyi Chain Bridge",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 47.49891,
+        "longitude": 19.04353
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q465534",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q465534",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377349
+      }
+    },
+    {
+      "id": "Q473811",
+      "cityId": "budapest",
+      "name": "Shoes on the Danube Bank",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 47.5039,
+        "longitude": 19.04478
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q473811",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q473811",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2580004807
+      }
+    },
+    {
+      "id": "Q493117",
+      "cityId": "budapest",
+      "name": "Fisherman's Bastion",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.50222,
+        "longitude": 19.03472
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q493117",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q493117",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377221
+      }
+    },
+    {
+      "id": "Q493133",
+      "cityId": "budapest",
+      "name": "Matthias Church",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.501944,
+        "longitude": 19.034167
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q493133",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q493133",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377196
+      }
+    },
+    {
+      "id": "Q573257",
+      "cityId": "budapest",
+      "name": "Hungarian Railway Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.541944,
+        "longitude": 19.097778
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q573257",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q573257",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2469312144
+      }
+    },
+    {
+      "id": "Q577122",
+      "cityId": "budapest",
+      "name": "Gellért Hill",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 47.486389,
+        "longitude": 19.045833
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q577122",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q577122",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377282
+      }
+    },
+    {
+      "id": "Q754397",
+      "cityId": "budapest",
+      "name": "Dohány Street Synagogue",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.4959,
+        "longitude": 19.0607
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q754397",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q754397",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377230
+      }
+    },
+    {
+      "id": "Q840886",
+      "cityId": "budapest",
+      "name": "Museum of Fine Arts",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.51587,
+        "longitude": 19.07678
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q840886",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q840886",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377337
+      }
+    },
+    {
+      "id": "Q897824",
+      "cityId": "budapest",
+      "name": "Rudas Thermal Bath and Swimming Pool",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.489092,
+        "longitude": 19.047867
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q897824",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q897824",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2478650267
+      }
+    },
+    {
+      "id": "Q914141",
+      "cityId": "budapest",
+      "name": "Hungarian National Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.491111,
+        "longitude": 19.062778
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "known",
+        "amount": {
+          "currency": "HUF",
+          "minorUnits": 350000
+        },
+        "basis": "sourced",
+        "per": "person"
+      },
+      "admissionSource": {
+        "kind": "reference",
+        "id": "Q914141-admission",
+        "name": "Hungarian National Museum",
+        "url": "https://mnm.hu/en/tickets",
+        "retrievedAt": "2026-12-23T01:16:25.805Z"
+      },
+      "admissionScope": "Standard adult ticket for permanent exhibitions",
+      "source": {
+        "kind": "reference",
+        "id": "Q914141",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q914141",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2585377244
+      }
+    },
+    {
+      "id": "Q922178",
+      "cityId": "budapest",
+      "name": "Budapest Zoo & Botanical Garden",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.519099,
+        "longitude": 19.078295
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q922178",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q922178",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2580002463
+      }
+    },
+    {
+      "id": "Q1092030",
+      "cityId": "budapest",
+      "name": "Vajdahunyad Castle",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.515278,
+        "longitude": 19.081944
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1092030",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1092030",
+        "retrievedAt": "2026-12-23T01:09:42.671443Z",
+        "revision": 2512688785
+      }
+    },
+    {
+      "id": "Q256486",
+      "cityId": "naples",
+      "name": "Naples Cathedral",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 40.852606,
+        "longitude": 14.259528
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q256486",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q256486",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2585290566
+      }
+    },
+    {
+      "id": "Q290549",
+      "cityId": "naples",
+      "name": "Museo di Capodimonte",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 40.86699,
+        "longitude": 14.250346
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q290549",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q290549",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2585290559
+      }
+    },
+    {
+      "id": "Q426339",
+      "cityId": "naples",
+      "name": "Royal Palace of Naples",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 40.836136,
+        "longitude": 14.249283
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q426339",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q426339",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2585290569
+      }
+    },
+    {
+      "id": "Q628491",
+      "cityId": "naples",
+      "name": "Teatro di San Carlo",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 40.837388,
+        "longitude": 14.249687
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q628491",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q628491",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2585290552
+      }
+    },
+    {
+      "id": "Q637248",
+      "cityId": "naples",
+      "name": "Naples National Archaeological Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 40.853611,
+        "longitude": 14.250556
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "known",
+        "amount": {
+          "currency": "EUR",
+          "minorUnits": 2000
+        },
+        "basis": "sourced",
+        "per": "person"
+      },
+      "admissionSource": {
+        "kind": "reference",
+        "id": "Q637248-admission",
+        "name": "Naples National Archaeological Museum",
+        "url": "https://www.museoarcheologiconapoli.it/en/timetables-and-fares/",
+        "retrievedAt": "2026-12-23T01:16:25.805Z"
+      },
+      "admissionScope": "Full-price general admission",
+      "source": {
+        "kind": "reference",
+        "id": "Q637248",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q637248",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2582562149
+      }
+    },
+    {
+      "id": "Q718774",
+      "cityId": "naples",
+      "name": "Gesù Nuovo",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 40.847622,
+        "longitude": 14.251803
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q718774",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q718774",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2585290610
+      }
+    },
+    {
+      "id": "Q781219",
+      "cityId": "naples",
+      "name": "Castel Nuovo",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 40.838376,
+        "longitude": 14.253807
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q781219",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q781219",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2579311985
+      }
+    },
+    {
+      "id": "Q810104",
+      "cityId": "naples",
+      "name": "Santa Chiara",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 40.84688,
+        "longitude": 14.25287
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q810104",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q810104",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2585290589
+      }
+    },
+    {
+      "id": "Q834089",
+      "cityId": "naples",
+      "name": "Porta Capuana",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 40.8544,
+        "longitude": 14.265434
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q834089",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q834089",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2517823544
+      }
+    },
+    {
+      "id": "Q897603",
+      "cityId": "naples",
+      "name": "San Domenico Maggiore",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 40.848731,
+        "longitude": 14.254407
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q897603",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q897603",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2585290601
+      }
+    },
+    {
+      "id": "Q926401",
+      "cityId": "naples",
+      "name": "Piazza Dante",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 40.849017,
+        "longitude": 14.250072
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q926401",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q926401",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2585290618
+      }
+    },
+    {
+      "id": "Q1007726",
+      "cityId": "naples",
+      "name": "Galleria Umberto I",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 40.838441,
+        "longitude": 14.249482
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1007726",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1007726",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2585290590
+      }
+    },
+    {
+      "id": "Q1047594",
+      "cityId": "naples",
+      "name": "Piazza del Plebiscito",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 40.8359,
+        "longitude": 14.2488
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1047594",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1047594",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2585290595
+      }
+    },
+    {
+      "id": "Q1048627",
+      "cityId": "naples",
+      "name": "Castel Sant'Elmo",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 40.84362,
+        "longitude": 14.239329
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1048627",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1048627",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2585290585
+      }
+    },
+    {
+      "id": "Q1084608",
+      "cityId": "naples",
+      "name": "San Lorenzo Maggiore",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 40.850931,
+        "longitude": 14.258119
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1084608",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1084608",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2585290604
+      }
+    },
+    {
+      "id": "Q1230048",
+      "cityId": "naples",
+      "name": "Parco Virgiliano",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 40.799722,
+        "longitude": 14.180833
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1230048",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1230048",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 1985374809
+      }
+    },
+    {
+      "id": "Q1235318",
+      "cityId": "naples",
+      "name": "Piazza Bellini",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 40.84958,
+        "longitude": 14.252121
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1235318",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1235318",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2513537169
+      }
+    },
+    {
+      "id": "Q1255785",
+      "cityId": "naples",
+      "name": "San Gregorio Armeno",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 40.850175,
+        "longitude": 14.257636
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1255785",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1255785",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2578365226
+      }
+    },
+    {
+      "id": "Q1415098",
+      "cityId": "naples",
+      "name": "Villa Comunale",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 40.833,
+        "longitude": 14.2322
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1415098",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1415098",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2539211189
+      }
+    },
+    {
+      "id": "Q2853150",
+      "cityId": "naples",
+      "name": "Antica Pizzeria Port'Alba",
+      "category": "food",
+      "interests": ["food"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 40.849474,
+        "longitude": 14.251817
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q2853150",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2853150",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2503541671
+      }
+    },
+    {
+      "id": "Q2932919",
+      "cityId": "naples",
+      "name": "Caffè Gambrinus",
+      "category": "food",
+      "interests": ["food"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 40.836722,
+        "longitude": 14.248444
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q2932919",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2932919",
+        "retrievedAt": "2026-12-23T01:11:38.964570Z",
+        "revision": 2461837227
+      }
+    },
+    {
+      "id": "Q3329345",
+      "cityId": "naples",
+      "name": "Museo Nazionale di San Martino",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 40.8431,
+        "longitude": 14.2407
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q3329345",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3329345",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2579027813
+      }
+    },
+    {
+      "id": "Q3663206",
+      "cityId": "naples",
+      "name": "Catacombs of San Gennaro",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 40.86418,
+        "longitude": 14.247624
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q3663206",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3663206",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2514202657
+      }
+    },
+    {
+      "id": "Q3849166",
+      "cityId": "naples",
+      "name": "Museum of the Treasure of St. Gennaro",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 40.8522,
+        "longitude": 14.2594
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q3849166",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3849166",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2578094934
+      }
+    },
+    {
+      "id": "Q4000489",
+      "cityId": "naples",
+      "name": "Bourbon Tunnel",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 40.835473,
+        "longitude": 14.246272
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q4000489",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q4000489",
+        "retrievedAt": "2026-12-23T01:09:49.111763Z",
+        "revision": 2498788092
+      }
+    },
+    {
+      "id": "Q10288",
+      "cityId": "athens",
+      "name": "Parthenon",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.971527,
+        "longitude": 23.726601
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q10288",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q10288",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2571710130
+      }
+    },
+    {
+      "id": "Q131013",
+      "cityId": "athens",
+      "name": "Acropolis of Athens",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.971667,
+        "longitude": 23.726111
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q131013",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q131013",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2579173869
+      }
+    },
+    {
+      "id": "Q208811",
+      "cityId": "athens",
+      "name": "Panathenaic Stadium",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.968333,
+        "longitude": 23.741111
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q208811",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q208811",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2513533382
+      }
+    },
+    {
+      "id": "Q395367",
+      "cityId": "athens",
+      "name": "Ancient Agora of Athens",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.975,
+        "longitude": 23.7225
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q395367",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q395367",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2580389958
+      }
+    },
+    {
+      "id": "Q421084",
+      "cityId": "athens",
+      "name": "Acropolis Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 37.968417,
+        "longitude": 23.728472
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "known",
+        "amount": {
+          "currency": "EUR",
+          "minorUnits": 2000
+        },
+        "basis": "sourced",
+        "per": "person"
+      },
+      "admissionSource": {
+        "kind": "reference",
+        "id": "Q421084-admission",
+        "name": "Acropolis Museum",
+        "url": "https://www.theacropolismuseum.gr/en/plan-your-visit?tab=tickets",
+        "retrievedAt": "2026-12-23T01:16:25.805Z"
+      },
+      "admissionScope": "Standard general admission",
+      "source": {
+        "kind": "reference",
+        "id": "Q421084",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q421084",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2578876843
+      }
+    },
+    {
+      "id": "Q630974",
+      "cityId": "athens",
+      "name": "Kerameikos",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.978333,
+        "longitude": 23.718611
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q630974",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q630974",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2583523785
+      }
+    },
+    {
+      "id": "Q637187",
+      "cityId": "athens",
+      "name": "National Archaeological Museum of Athens",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 37.989167,
+        "longitude": 23.732222
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q637187",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q637187",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2584719656
+      }
+    },
+    {
+      "id": "Q646284",
+      "cityId": "athens",
+      "name": "National Garden of Athens",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.974167,
+        "longitude": 23.738333
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q646284",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q646284",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2569489680
+      }
+    },
+    {
+      "id": "Q658339",
+      "cityId": "athens",
+      "name": "Numismatic Museum of Athens",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 37.9778,
+        "longitude": 23.7354
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q658339",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q658339",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2578878634
+      }
+    },
+    {
+      "id": "Q755345",
+      "cityId": "athens",
+      "name": "Varvakios Market",
+      "category": "food",
+      "interests": ["food"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 37.980408,
+        "longitude": 23.727603
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "venueSource": {
+        "kind": "reference",
+        "id": "Q755345-venue",
+        "name": "This is Athens",
+        "url": "https://www.thisisathens.org/shopping/varvakios-central-market",
+        "retrievedAt": "2026-12-23T01:16:25.805Z"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q755345",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q755345",
+        "retrievedAt": "2026-12-23T01:16:25.805Z",
+        "revision": 2256698041
+      }
+    },
+    {
+      "id": "Q816669",
+      "cityId": "athens",
+      "name": "Benaki Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 37.975939,
+        "longitude": 23.740408
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q816669",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q816669",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2531674167
+      }
+    },
+    {
+      "id": "Q932606",
+      "cityId": "athens",
+      "name": "Pedion tou Areos",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.992836,
+        "longitude": 23.736514
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q932606",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q932606",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2581610511
+      }
+    },
+    {
+      "id": "Q981372",
+      "cityId": "athens",
+      "name": "Metropolitan Cathedral of Athens",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 37.975278,
+        "longitude": 23.73
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q981372",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q981372",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2579164278
+      }
+    },
+    {
+      "id": "Q1018775",
+      "cityId": "athens",
+      "name": "Byzantine and Christian Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 37.97507,
+        "longitude": 23.74452
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1018775",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1018775",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2578878648
+      }
+    },
+    {
+      "id": "Q1123019",
+      "cityId": "athens",
+      "name": "Temple of Olympian Zeus",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.969372,
+        "longitude": 23.733078
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1123019",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1123019",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2583429562
+      }
+    },
+    {
+      "id": "Q1137997",
+      "cityId": "athens",
+      "name": "Syntagma Square",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.975556,
+        "longitude": 23.734722
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1137997",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1137997",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2561220285
+      }
+    },
+    {
+      "id": "Q1227044",
+      "cityId": "athens",
+      "name": "Theatre of Dionysus",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.970404,
+        "longitude": 23.727777
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1227044",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1227044",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2515899347
+      }
+    },
+    {
+      "id": "Q1328165",
+      "cityId": "athens",
+      "name": "Odeon of Herodes Atticus",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.970843,
+        "longitude": 23.724524
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1328165",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1328165",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2555646319
+      }
+    },
+    {
+      "id": "Q1357713",
+      "cityId": "athens",
+      "name": "Mount Lycabettus",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.983056,
+        "longitude": 23.746944
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1357713",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1357713",
+        "retrievedAt": "2026-12-23T01:11:38.964570Z",
+        "revision": 2558926162
+      }
+    },
+    {
+      "id": "Q1435551",
+      "cityId": "athens",
+      "name": "Roman Agora of Athens",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.974167,
+        "longitude": 23.726111
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1435551",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1435551",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2524489698
+      }
+    },
+    {
+      "id": "Q1455447",
+      "cityId": "athens",
+      "name": "Hadrian's Library",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.975556,
+        "longitude": 23.726111
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1455447",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1455447",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2578878674
+      }
+    },
+    {
+      "id": "Q1567576",
+      "cityId": "athens",
+      "name": "Arch of Hadrian",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.970167,
+        "longitude": 23.732
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1567576",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1567576",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2521617721
+      }
+    },
+    {
+      "id": "Q1728667",
+      "cityId": "athens",
+      "name": "Church of Panaghia Kapnikarea",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 37.976369,
+        "longitude": 23.728597
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1728667",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1728667",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2569508547
+      }
+    },
+    {
+      "id": "Q1760491",
+      "cityId": "athens",
+      "name": "Philopappos Monument",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 37.967222,
+        "longitude": 23.721389
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1760491",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1760491",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2521617798
+      }
+    },
+    {
+      "id": "Q1788831",
+      "cityId": "athens",
+      "name": "Athens War Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 37.975278,
+        "longitude": 23.745278
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1788831",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1788831",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2578812723
+      }
+    },
+    {
+      "id": "Q3038298",
+      "cityId": "athens",
+      "name": "National Museum of Contemporary Art",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 37.962741,
+        "longitude": 23.724996
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q3038298",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3038298",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2516699537
+      }
+    },
+    {
+      "id": "Q4306254",
+      "cityId": "athens",
+      "name": "Museum of Greek Folk Musical Instruments",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 37.97447,
+        "longitude": 23.72751
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q4306254",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q4306254",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2578878783
+      }
+    },
+    {
+      "id": "Q6941076",
+      "cityId": "athens",
+      "name": "Museum of the City of Athens (Foundation Vourou-Eutaxia)",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 37.978847,
+        "longitude": 23.731528
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q6941076",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q6941076",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2585779469
+      }
+    },
+    {
+      "id": "Q15051919",
+      "cityId": "athens",
+      "name": "Ilias Lalaounis Jewelry Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 37.969139,
+        "longitude": 23.7267
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q15051919",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q15051919",
+        "retrievedAt": "2026-12-23T01:09:55.770254Z",
+        "revision": 2578879504
+      }
+    },
+    {
+      "id": "Q100012",
+      "cityId": "zurich",
+      "name": "Polybahn",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.376472,
+        "longitude": 8.543972
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q100012",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q100012",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2525776074
+      }
+    },
+    {
+      "id": "Q220109",
+      "cityId": "zurich",
+      "name": "Zürich Zoo",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.385,
+        "longitude": 8.573056
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q220109",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q220109",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2562431922
+      }
+    },
+    {
+      "id": "Q437802",
+      "cityId": "zurich",
+      "name": "Old Botanical Garden, Zurich",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 47.371111,
+        "longitude": 8.533611
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q437802",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q437802",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2482174544
+      }
+    },
+    {
+      "id": "Q477189",
+      "cityId": "zurich",
+      "name": "Wasserkirche",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.369611,
+        "longitude": 8.543333
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q477189",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q477189",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2578376618
+      }
+    },
+    {
+      "id": "Q638236",
+      "cityId": "zurich",
+      "name": "Pavillon Le Corbusier",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.35635,
+        "longitude": 8.551119
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q638236",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q638236",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2580676524
+      }
+    },
+    {
+      "id": "Q670406",
+      "cityId": "zurich",
+      "name": "Zürich Opera House",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.365,
+        "longitude": 8.546944
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q670406",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q670406",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2582556981
+      }
+    },
+    {
+      "id": "Q675026",
+      "cityId": "zurich",
+      "name": "Bahnhofstrasse",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 47.373681,
+        "longitude": 8.538523
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q675026",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q675026",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2510529157
+      }
+    },
+    {
+      "id": "Q683345",
+      "cityId": "zurich",
+      "name": "Prime Tower",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 47.3859,
+        "longitude": 8.51689
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q683345",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q683345",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2350019797
+      }
+    },
+    {
+      "id": "Q684948",
+      "cityId": "zurich",
+      "name": "Grossmünster",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.37,
+        "longitude": 8.544167
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q684948",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q684948",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2580951459
+      }
+    },
+    {
+      "id": "Q685038",
+      "cityId": "zurich",
+      "name": "Kunsthaus Zürich",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.370278,
+        "longitude": 8.548056
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q685038",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q685038",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2580676600
+      }
+    },
+    {
+      "id": "Q686324",
+      "cityId": "zurich",
+      "name": "Botanical Garden of the University of Zurich",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.358647,
+        "longitude": 8.561106
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q686324",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q686324",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2517442131
+      }
+    },
+    {
+      "id": "Q688113",
+      "cityId": "zurich",
+      "name": "Chinese Garden",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 47.3544,
+        "longitude": 8.55194
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q688113",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q688113",
+        "retrievedAt": "2026-12-23T01:11:38.964570Z",
+        "revision": 2463103730
+      }
+    },
+    {
+      "id": "Q690687",
+      "cityId": "zurich",
+      "name": "St. Peter",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.371097,
+        "longitude": 8.540687
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q690687",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q690687",
+        "retrievedAt": "2026-12-23T01:11:38.964570Z",
+        "revision": 2569582701
+      }
+    },
+    {
+      "id": "Q690944",
+      "cityId": "zurich",
+      "name": "Fraumünster",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.369722,
+        "longitude": 8.541111
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q690944",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q690944",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2580961289
+      }
+    },
+    {
+      "id": "Q691896",
+      "cityId": "zurich",
+      "name": "National Museum Zurich",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.379167,
+        "longitude": 8.539722
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "known",
+        "amount": {
+          "currency": "CHF",
+          "minorUnits": 0
+        },
+        "basis": "sourced",
+        "per": "person"
+      },
+      "admissionSource": {
+        "kind": "reference",
+        "id": "Q691896-admission",
+        "name": "National Museum Zurich",
+        "url": "https://www.landesmuseum.ch/en/your-visit/tickets",
+        "retrievedAt": "2026-12-23T01:16:25.805Z"
+      },
+      "admissionScope": "Simply Zurich exhibition only",
+      "source": {
+        "kind": "reference",
+        "id": "Q691896",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q691896",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2580679584
+      }
+    },
+    {
+      "id": "Q692097",
+      "cityId": "zurich",
+      "name": "Rieterpark",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 47.3585,
+        "longitude": 8.53074
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q692097",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q692097",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2583588879
+      }
+    },
+    {
+      "id": "Q1380528",
+      "cityId": "zurich",
+      "name": "Migros Museum of Contemporary Art",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.3894,
+        "longitude": 8.52485
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1380528",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1380528",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2580875072
+      }
+    },
+    {
+      "id": "Q2098914",
+      "cityId": "zurich",
+      "name": "Platzspitz Park",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 47.380278,
+        "longitude": 8.54
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q2098914",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2098914",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2560754064
+      }
+    },
+    {
+      "id": "Q2500042",
+      "cityId": "zurich",
+      "name": "Urania Sternwarte",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 47.3744,
+        "longitude": 8.5395
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q2500042",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2500042",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2491547563
+      }
+    },
+    {
+      "id": "Q3531558",
+      "cityId": "zurich",
+      "name": "Tonhalle, Zurich",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.365986,
+        "longitude": 8.537664
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q3531558",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3531558",
+        "retrievedAt": "2026-12-23T01:11:38.964570Z",
+        "revision": 2579365580
+      }
+    },
+    {
+      "id": "Q22984572",
+      "cityId": "zurich",
+      "name": "FIFA Museum",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.363509,
+        "longitude": 8.531749
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q22984572",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q22984572",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2580677175
+      }
+    },
+    {
+      "id": "Q40313234",
+      "cityId": "zurich",
+      "name": "Schauspielhaus Zürich (Pfauen)",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.37,
+        "longitude": 8.549167
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q40313234",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q40313234",
+        "retrievedAt": "2026-12-23T01:09:58.921180Z",
+        "revision": 2571167953
+      }
+    },
+    {
+      "id": "Q115716099",
+      "cityId": "zurich",
+      "name": "Haus Hiltl",
+      "category": "food",
+      "interests": ["food"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 47.373245,
+        "longitude": 8.53671
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "venueSource": {
+        "kind": "reference",
+        "id": "Q115716099-venue",
+        "name": "Haus Hiltl",
+        "url": "https://hiltl.ch/de/standorte/hiltl-a-la-carte-restaurant/",
+        "retrievedAt": "2026-12-23T01:16:25.805Z"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q115716099",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q115716099",
+        "retrievedAt": "2026-12-23T01:11:38.964570Z",
+        "revision": 2484318558
+      }
+    },
+    {
+      "id": "Q243",
+      "cityId": "paris",
+      "name": "Eiffel Tower",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 48.858296,
+        "longitude": 2.294479
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q243",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q243",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2582517712
+      }
+    },
+    {
+      "id": "Q2981",
+      "cityId": "paris",
+      "name": "Notre-Dame de Paris",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 48.853,
+        "longitude": 2.3498
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q2981",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2981",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2585130980
+      }
+    },
+    {
+      "id": "Q19675",
+      "cityId": "paris",
+      "name": "Louvre",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 48.861111,
+        "longitude": 2.335833
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q19675",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q19675",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2583412287
+      }
+    },
+    {
+      "id": "Q23402",
+      "cityId": "paris",
+      "name": "Musée d'Orsay",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 48.859972,
+        "longitude": 2.326527
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q23402",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q23402",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2582780053
+      }
+    },
+    {
+      "id": "Q28785",
+      "cityId": "paris",
+      "name": "Sacré-Cœur",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 48.88665,
+        "longitude": 2.34295
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q28785",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q28785",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2582593391
+      }
+    },
+    {
+      "id": "Q64436",
+      "cityId": "paris",
+      "name": "Arc de Triomphe",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 48.87378,
+        "longitude": 2.29504
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q64436",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q64436",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2560608463
+      }
+    },
+    {
+      "id": "Q187840",
+      "cityId": "paris",
+      "name": "Palais Garnier",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 48.871944,
+        "longitude": 2.331667
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q187840",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q187840",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2582544315
+      }
+    },
+    {
+      "id": "Q188856",
+      "cityId": "paris",
+      "name": "Panthéon",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 48.846198,
+        "longitude": 2.346105
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q188856",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q188856",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2582593457
+      }
+    },
+    {
+      "id": "Q188977",
+      "cityId": "paris",
+      "name": "Les Invalides",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 48.855,
+        "longitude": 2.3125
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q188977",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q188977",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2585341194
+      }
+    },
+    {
+      "id": "Q189503",
+      "cityId": "paris",
+      "name": "Place de la Concorde",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 48.865633,
+        "longitude": 2.321236
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q189503",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q189503",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2585341207
+      }
+    },
+    {
+      "id": "Q193193",
+      "cityId": "paris",
+      "name": "Sainte Chapelle",
+      "category": "culture",
+      "interests": ["culture", "sightseeing"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 48.855369,
+        "longitude": 2.345028
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q193193",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q193193",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2573936105
+      }
+    },
+    {
+      "id": "Q309458",
+      "cityId": "paris",
+      "name": "Jardin du Luxembourg",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 48.846944,
+        "longitude": 2.337222
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q309458",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q309458",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2585344180
+      }
+    },
+    {
+      "id": "Q335277",
+      "cityId": "paris",
+      "name": "Pont Neuf",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 48.8575,
+        "longitude": 2.341667
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q335277",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q335277",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2582593476
+      }
+    },
+    {
+      "id": "Q532113",
+      "cityId": "paris",
+      "name": "Parc des Buttes-Chaumont",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 48.880278,
+        "longitude": 2.382778
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q532113",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q532113",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2536817992
+      }
+    },
+    {
+      "id": "Q640447",
+      "cityId": "paris",
+      "name": "Musée Carnavalet",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 48.857375,
+        "longitude": 2.362745
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "known",
+        "amount": {
+          "currency": "EUR",
+          "minorUnits": 0
+        },
+        "basis": "sourced",
+        "per": "person"
+      },
+      "admissionSource": {
+        "kind": "reference",
+        "id": "Q640447-admission",
+        "name": "Musée Carnavalet – Paris Musées",
+        "url": "https://carnavalet.paris.fr/en/visit/pratical-information",
+        "retrievedAt": "2026-12-23T01:16:25.805Z"
+      },
+      "admissionScope": "Permanent collections only",
+      "source": {
+        "kind": "reference",
+        "id": "Q640447",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q640447",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2578137960
+      }
+    },
+    {
+      "id": "Q643520",
+      "cityId": "paris",
+      "name": "Place Vendôme",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 48.8675,
+        "longitude": 2.329444
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q643520",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q643520",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2553609827
+      }
+    },
+    {
+      "id": "Q650519",
+      "cityId": "paris",
+      "name": "Musée Rodin",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "mixed",
+      "coordinates": {
+        "latitude": 48.855356,
+        "longitude": 2.315819
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q650519",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q650519",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2569623006
+      }
+    },
+    {
+      "id": "Q726781",
+      "cityId": "paris",
+      "name": "Musée de l'Orangerie",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 48.863845,
+        "longitude": 2.322538
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q726781",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q726781",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2537574951
+      }
+    },
+    {
+      "id": "Q730948",
+      "cityId": "paris",
+      "name": "Jardin des plantes",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 48.843889,
+        "longitude": 2.359722
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q730948",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q730948",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2585351869
+      }
+    },
+    {
+      "id": "Q818517",
+      "cityId": "paris",
+      "name": "Tuileries Garden",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 48.863889,
+        "longitude": 2.326111
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q818517",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q818517",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2585352051
+      }
+    },
+    {
+      "id": "Q820892",
+      "cityId": "paris",
+      "name": "Petit Palais",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 48.866028,
+        "longitude": 2.314556
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "known",
+        "amount": {
+          "currency": "EUR",
+          "minorUnits": 0
+        },
+        "basis": "sourced",
+        "per": "person"
+      },
+      "admissionSource": {
+        "kind": "reference",
+        "id": "Q820892-admission",
+        "name": "Petit Palais – Paris Musées",
+        "url": "https://www.petitpalais.paris.fr/en",
+        "retrievedAt": "2026-12-23T01:16:25.805Z"
+      },
+      "admissionScope": "Permanent collection only",
+      "source": {
+        "kind": "reference",
+        "id": "Q820892",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q820892",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2582393359
+      }
+    },
+    {
+      "id": "Q898629",
+      "cityId": "paris",
+      "name": "Place des Vosges",
+      "category": "sightseeing",
+      "interests": ["sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 48.855556,
+        "longitude": 2.365556
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 45
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q898629",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q898629",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2582593507
+      }
+    },
+    {
+      "id": "Q1025686",
+      "cityId": "paris",
+      "name": "Café de Flore",
+      "category": "food",
+      "interests": ["food"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 48.853889,
+        "longitude": 2.3325
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1025686",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1025686",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2578575124
+      }
+    },
+    {
+      "id": "Q1071456",
+      "cityId": "paris",
+      "name": "Bouillon Chartier Grands Boulevards",
+      "category": "food",
+      "interests": ["food"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 48.871936,
+        "longitude": 2.343014
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1071456",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1071456",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2578572670
+      }
+    },
+    {
+      "id": "Q1124095",
+      "cityId": "paris",
+      "name": "Musée de Cluny",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 48.850556,
+        "longitude": 2.343333
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1124095",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1124095",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2584720193
+      }
+    },
+    {
+      "id": "Q1147912",
+      "cityId": "paris",
+      "name": "Les Deux Magots",
+      "category": "food",
+      "interests": ["food"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 48.853889,
+        "longitude": 2.333056
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1147912",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1147912",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2578583259
+      }
+    },
+    {
+      "id": "Q1165526",
+      "cityId": "paris",
+      "name": "Musée Jacquemart-André",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 48.87543,
+        "longitude": 2.31051
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1165526",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1165526",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2584880685
+      }
+    },
+    {
+      "id": "Q1319378",
+      "cityId": "paris",
+      "name": "Musée des Arts Décoratifs",
+      "category": "museum",
+      "interests": ["museum", "culture"],
+      "setting": "indoor",
+      "coordinates": {
+        "latitude": 48.863034,
+        "longitude": 2.333716
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 90
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1319378",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1319378",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2585651135
+      }
+    },
+    {
+      "id": "Q1414059",
+      "cityId": "paris",
+      "name": "Parc Monceau",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 48.8794,
+        "longitude": 2.30923
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1414059",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1414059",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2551948800
+      }
+    },
+    {
+      "id": "Q1538929",
+      "cityId": "paris",
+      "name": "parc Montsouris",
+      "category": "park",
+      "interests": ["park", "sightseeing"],
+      "setting": "outdoor",
+      "coordinates": {
+        "latitude": 48.822222,
+        "longitude": 2.338333
+      },
+      "visitDuration": {
+        "status": "estimated",
+        "minutes": 60
+      },
+      "admission": {
+        "status": "unknown",
+        "reason": "missing_price"
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1538929",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1538929",
+        "retrievedAt": "2026-12-23T01:10:03.701485Z",
+        "revision": 2550122273
+      }
+    }
+  ]
+}

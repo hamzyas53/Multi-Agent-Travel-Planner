@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Private owner inference smoke</title>
+  <h1>Private owner inference smoke</h1>
+  <p>Loopback only. See the Phase 0 handoff before running. One attempt per page load.</p>
+  <button id="signin" type="button">Authorize the verified owner account</button>
+  <p><label><input id="allowance" type="checkbox" /> I recorded the current allowance and verified Free with no paid billing or purchases.</label></p>
+  <p><label><input id="route" type="checkbox" /> I rechecked account eligibility, the pinned route, both zero token rates, and any operation overhead.</label></p>
+  <button id="run" type="button">Run one eligible request</button>
+  <pre aria-live="polite" id="result"></pre>
+  <script type="module">
+    import { prepareSmoke } from "./smoke.mjs";
+    const get = (id) => document.getElementById(id);
+    const output = get("result");
+    const button = get("run");
+    button.disabled = true;
+    if (location.hostname === "127.0.0.1") {
+      get("signin").onclick = async () => {
+        try {
+          if (!window.puter) {
+            await new Promise((resolve, reject) => {
+              const sdk = document.createElement("script");
+              sdk.src = "https://js.puter.com/v2/";
+              sdk.onload = resolve;
+              sdk.onerror = reject;
+              document.head.append(sdk);
+            });
+            output.textContent = "SDK loaded. Click Authorize again to sign in.";
+            return;
+          }
+          if (!window.puter.auth.isSignedIn()) await window.puter.auth.signIn();
+          const run = prepareSmoke(window.puter);
+          button.disabled = false;
+          get("signin").disabled = true;
+          output.textContent = "Authorized. Record the before snapshot, then confirm the checks.";
+          button.onclick = async () => {
+            if (!get("allowance").checked || !get("route").checked) return;
+            button.disabled = true;
+            try {
+              const result = await run({ allowanceChecked: true, freeRouteChecked: true });
+              output.textContent = JSON.stringify(result, null, 2);
+            } catch {
+              output.textContent = "Preflight failed. Review the account and stop this experiment.";
+            }
+          };
+        } catch {
+          output.textContent = "Authorization failed. Stop and review eligibility.";
+        }
+      };
+    } else {
+      get("signin").disabled = true;
+    }
+  </script>
+</html>

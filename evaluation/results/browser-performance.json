@@ -1,0 +1,360 @@
+{
+  "measuredAt": "2026-12-23T12:19:08.528Z",
+  "environment": {
+    "node": "v26.13.1",
+    "chrome": "159.0.8154.113",
+    "platform": "win32",
+    "architecture": "x64",
+    "cpu": "AMD Ryzen 5 3500U with Radeon Vega Mobile Gfx  "
+  },
+  "warmup": 5,
+  "assets": [
+    {
+      "file": "__vite-optional-peer-dep_ws_langsmith-C1Fb39A7.js",
+      "bytes": 110,
+      "sha256": "69b77e5ae2ae003e6cf9501fbd3d93f690821bf592574d4e85c98b2894ffb84a"
+    },
+    {
+      "file": "graph-BpCoYqP8.js",
+      "bytes": 1002793,
+      "sha256": "ccdad6cfcdb2a14eb5514ee9eb2ecd49d27d90b3dfbb5a14fb620c1f87f16c0a"
+    },
+    {
+      "file": "index-B2nzZByU.css",
+      "bytes": 12009,
+      "sha256": "8dd5f703444c4f714368324c21a90f07d1311a2d357a49315574007264e9dd6f"
+    },
+    {
+      "file": "index-BuMrALoU.js",
+      "bytes": 483586,
+      "sha256": "adb7b47eb62838199fd5335d0e1e2cf5c5f4e956c38045807de26503647b0f0e"
+    },
+    {
+      "file": "simulated-fixtures-CeYKzEl5.js",
+      "bytes": 3675,
+      "sha256": "8d80e6b51f08ad2e49d2fd8d5ae725daa9e387c6b7fb3ad63d4273dbf9164203"
+    }
+  ],
+  "measurementsMs": {
+    "coldFormVisible": {
+      "n": 20,
+      "p50": 353.80000001192093,
+      "p95": 393.2999999821186
+    },
+    "coldDomContentLoaded": {
+      "n": 20,
+      "p50": 180.19999998807907,
+      "p95": 209.5
+    },
+    "warmGuest": {
+      "n": 20,
+      "p50": 16.599999994039536,
+      "p95": 25.80000001192093
+    },
+    "warmSimulation": { "n": 20, "p50": 24, "p95": 43 },
+    "guestFrameGap": {
+      "n": 20,
+      "p50": 16.700000000000045,
+      "p95": 16.799999999999955
+    },
+    "simulatedFrameGap": {
+      "n": 20,
+      "p50": 16.59999999999991,
+      "p95": 16.90000000000009
+    },
+    "indexedDBSave": {
+      "n": 20,
+      "p50": 3.4000000059604645,
+      "p95": 4.200000017881393
+    },
+    "indexedDBRead": { "n": 20, "p50": 3.4000000059604645, "p95": 4.5 }
+  },
+  "raw": {
+    "cold": [
+      {
+        "formVisible": 342.40000000596046,
+        "domContentLoaded": 180.19999998807907
+      },
+      { "formVisible": 368.80000001192093, "domContentLoaded": 179.5 },
+      {
+        "formVisible": 372.59999999403954,
+        "domContentLoaded": 191.09999999403954
+      },
+      { "formVisible": 364.80000001192093, "domContentLoaded": 186.5 },
+      {
+        "formVisible": 363.2000000178814,
+        "domContentLoaded": 185.59999999403954
+      },
+      { "formVisible": 358.69999998807907, "domContentLoaded": 181.5 },
+      {
+        "formVisible": 393.2999999821186,
+        "domContentLoaded": 215.89999997615814
+      },
+      { "formVisible": 339.09999999403954, "domContentLoaded": 176.5 },
+      {
+        "formVisible": 340.10000002384186,
+        "domContentLoaded": 169.10000002384186
+      },
+      {
+        "formVisible": 348.30000001192093,
+        "domContentLoaded": 168.09999999403954
+      },
+      {
+        "formVisible": 339.2999999821186,
+        "domContentLoaded": 176.69999998807907
+      },
+      {
+        "formVisible": 339.30000001192093,
+        "domContentLoaded": 171.19999998807907
+      },
+      {
+        "formVisible": 353.80000001192093,
+        "domContentLoaded": 175.2000000178814
+      },
+      { "formVisible": 376.2999999821186, "domContentLoaded": 191 },
+      {
+        "formVisible": 354.7000000178814,
+        "domContentLoaded": 187.80000001192093
+      },
+      { "formVisible": 352, "domContentLoaded": 182.2000000178814 },
+      {
+        "formVisible": 333.40000000596046,
+        "domContentLoaded": 162.7000000178814
+      },
+      {
+        "formVisible": 339.7999999821186,
+        "domContentLoaded": 171.69999998807907
+      },
+      { "formVisible": 376.40000000596046, "domContentLoaded": 199 },
+      { "formVisible": 411.80000001192093, "domContentLoaded": 209.5 }
+    ],
+    "warm": {
+      "guest": [
+        {
+          "duration": 23.5,
+          "longestFrameGap": 16.600000000000023,
+          "longTasks": 0
+        },
+        {
+          "duration": 24.80000001192093,
+          "longestFrameGap": 16.799999999999955,
+          "longTasks": 0
+        },
+        {
+          "duration": 25.80000001192093,
+          "longestFrameGap": 16.699999999999932,
+          "longTasks": 0
+        },
+        {
+          "duration": 26.80000001192093,
+          "longestFrameGap": 16.799999999999955,
+          "longTasks": 0
+        },
+        {
+          "duration": 22.099999994039536,
+          "longestFrameGap": 16.699999999999932,
+          "longTasks": 0
+        },
+        {
+          "duration": 21.80000001192093,
+          "longestFrameGap": 16.600000000000136,
+          "longTasks": 0
+        },
+        {
+          "duration": 16.099999994039536,
+          "longestFrameGap": 16.700000000000045,
+          "longTasks": 0
+        },
+        {
+          "duration": 17.099999994039536,
+          "longestFrameGap": 16.700000000000045,
+          "longTasks": 0
+        },
+        {
+          "duration": 16.80000001192093,
+          "longestFrameGap": 16.799999999999955,
+          "longTasks": 0
+        },
+        {
+          "duration": 16.5,
+          "longestFrameGap": 16.600000000000136,
+          "longTasks": 0
+        },
+        {
+          "duration": 20.80000001192093,
+          "longestFrameGap": 16.799999999999955,
+          "longTasks": 0
+        },
+        {
+          "duration": 16.19999998807907,
+          "longestFrameGap": 16.600000000000136,
+          "longTasks": 0
+        },
+        {
+          "duration": 15.700000017881393,
+          "longestFrameGap": 16.700000000000045,
+          "longTasks": 0
+        },
+        {
+          "duration": 15.5,
+          "longestFrameGap": 16.700000000000045,
+          "longTasks": 0
+        },
+        {
+          "duration": 16.599999994039536,
+          "longestFrameGap": 16.600000000000136,
+          "longTasks": 0
+        },
+        {
+          "duration": 16,
+          "longestFrameGap": 16.700000000000045,
+          "longTasks": 0
+        },
+        {
+          "duration": 17.700000017881393,
+          "longestFrameGap": 16.700000000000045,
+          "longTasks": 0
+        },
+        {
+          "duration": 15.599999994039536,
+          "longestFrameGap": 16.600000000000136,
+          "longTasks": 0
+        },
+        {
+          "duration": 16.599999994039536,
+          "longestFrameGap": 16.600000000000136,
+          "longTasks": 0
+        },
+        {
+          "duration": 15.400000005960464,
+          "longestFrameGap": 16.700000000000045,
+          "longTasks": 0
+        }
+      ],
+      "simulated": [
+        {
+          "duration": 27.599999994039536,
+          "longestFrameGap": 16.699999999999818,
+          "longTasks": 0
+        },
+        {
+          "duration": 24,
+          "longestFrameGap": 16.59999999999991,
+          "longTasks": 0
+        },
+        {
+          "duration": 27.100000023841858,
+          "longestFrameGap": 16.5,
+          "longTasks": 0
+        },
+        {
+          "duration": 22.599999994039536,
+          "longestFrameGap": 16.59999999999991,
+          "longTasks": 0
+        },
+        {
+          "duration": 37.20000001788139,
+          "longestFrameGap": 16.90000000000009,
+          "longTasks": 0
+        },
+        {
+          "duration": 23.299999982118607,
+          "longestFrameGap": 16.59999999999991,
+          "longTasks": 0
+        },
+        {
+          "duration": 43,
+          "longestFrameGap": 33.40000000000009,
+          "longTasks": 0
+        },
+        {
+          "duration": 47.099999994039536,
+          "longestFrameGap": 16.90000000000009,
+          "longTasks": 0
+        },
+        {
+          "duration": 23.899999976158142,
+          "longestFrameGap": 16.59999999999991,
+          "longTasks": 0
+        },
+        {
+          "duration": 27.19999998807907,
+          "longestFrameGap": 16.59999999999991,
+          "longTasks": 0
+        },
+        {
+          "duration": 22.899999976158142,
+          "longestFrameGap": 16.59999999999991,
+          "longTasks": 0
+        },
+        {
+          "duration": 23.099999994039536,
+          "longestFrameGap": 16.59999999999991,
+          "longTasks": 0
+        },
+        {
+          "duration": 23.19999998807907,
+          "longestFrameGap": 16.699999999999818,
+          "longTasks": 0
+        },
+        {
+          "duration": 21.400000005960464,
+          "longestFrameGap": 16.799999999999727,
+          "longTasks": 0
+        },
+        {
+          "duration": 25.599999994039536,
+          "longestFrameGap": 16.59999999999991,
+          "longTasks": 0
+        },
+        {
+          "duration": 28.80000001192093,
+          "longestFrameGap": 16.699999999999818,
+          "longTasks": 0
+        },
+        {
+          "duration": 25.600000023841858,
+          "longestFrameGap": 16.699999999999818,
+          "longTasks": 0
+        },
+        {
+          "duration": 24,
+          "longestFrameGap": 16.59999999999991,
+          "longTasks": 0
+        },
+        {
+          "duration": 22.799999982118607,
+          "longestFrameGap": 16.699999999999818,
+          "longTasks": 0
+        },
+        {
+          "duration": 22.69999998807907,
+          "longestFrameGap": 16.699999999999818,
+          "longTasks": 0
+        }
+      ]
+    },
+    "indexedDB": [
+      { "save": 4.0999999940395355, "read": 4.0999999940395355 },
+      { "save": 4.200000017881393, "read": 3.199999988079071 },
+      { "save": 3.300000011920929, "read": 3 },
+      { "save": 3.7999999821186066, "read": 4.300000011920929 },
+      { "save": 3.2000000178813934, "read": 2.899999976158142 },
+      { "save": 3.399999976158142, "read": 3.5 },
+      { "save": 3.0999999940395355, "read": 3.0999999940395355 },
+      { "save": 4, "read": 2.899999976158142 },
+      { "save": 3.199999988079071, "read": 3.4000000059604645 },
+      { "save": 3.2999999821186066, "read": 3 },
+      { "save": 3.600000023841858, "read": 4 },
+      { "save": 3.4000000059604645, "read": 3.4000000059604645 },
+      { "save": 3.800000011920929, "read": 4.5 },
+      { "save": 3.4000000059604645, "read": 3.2999999821186066 },
+      { "save": 3.300000011920929, "read": 5.0999999940395355 },
+      { "save": 3.9000000059604645, "read": 3 },
+      { "save": 2.7000000178813934, "read": 4.0999999940395355 },
+      { "save": 3.9000000059604645, "read": 2.9000000059604645 },
+      { "save": 3.5, "read": 3.800000011920929 },
+      { "save": 6.5999999940395355, "read": 4.199999988079071 }
+    ]
+  }
+}

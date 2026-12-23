@@ -1,0 +1,28 @@
+# Destination catalog provenance
+
+Catalog version 1 was checked on **2026-12-23 UTC**. It contains 156 attractions with Wikidata coordinates and entity revisions. The catalog stores WGS84 latitude and longitude rounded to six decimal places. For each Wikidata record, the source ID is the QID and the revision identifies the exact source snapshot. A permanent link has the form `https://www.wikidata.org/wiki/Special:PermanentLink/<revision>`.
+
+| Destination | Museums | Culture |  Parks | Sightseeing |  Food |   Total | Sourced admission |
+| ----------- | ------: | ------: | -----: | ----------: | ----: | ------: | ----------------: |
+| Istanbul    |       8 |       5 |      4 |           8 |     1 |      26 |                 1 |
+| Budapest    |       5 |       5 |      3 |           9 |     1 |      23 |                 1 |
+| Naples      |       4 |       8 |      2 |           9 |     2 |      25 |                 1 |
+| Athens      |      10 |       4 |      2 |          12 |     1 |      29 |                 1 |
+| Zurich      |       5 |       7 |      5 |           5 |     1 |      23 |                 1 |
+| Paris       |       9 |       6 |      6 |           6 |     3 |      30 |                 2 |
+| **Total**   |  **41** |  **35** | **22** |      **49** | **9** | **156** |             **7** |
+
+## Sources and reuse
+
+- Wikidata item identity and coordinate claims come from the structured dataset licensed under CC0. Collection used eight read-only Action API batches through `wbgetentities`, spaced sequentially with `maxlag=5` and a descriptive user agent. Varvakios Market was verified separately against the linked Wikidata revision and the official Athens visitor guide. The catalog uses structured data. [Wikidata licensing](https://www.wikidata.org/wiki/Wikidata:Licensing) · [Data access](https://www.wikidata.org/wiki/Wikidata:Data_access) · [Wikimedia User-Agent policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy) · [Varvakios Market](https://www.thisisathens.org/shopping/varvakios-central-market)
+- City-center coordinates and country were checked against the six Wikidata city items. IANA zone identifiers and ISO 4217 currencies supplement the city items. The inclusive rectangles in `cities.json` are project-defined planning areas. Curators check venue identity and city context as well as rectangle membership. Istanbul includes central sites on both shores. [IANA time zone database](https://www.iana.org/time-zones) · [IANA zone table](https://github.com/eggert/tz/blob/main/zone.tab) · [ISO 4217 maintenance agency](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html)
+- Seven admission records use individual factual prices from official operator pages, with the checked scope, source URL and timestamp. The other 149 admission prices are unknown. Three records have explicit zero-price exhibition or collection access. Food listings carry unknown prices. The catalog uses original category labels and visit estimates. [Acropolis Museum terms](https://www.theacropolismuseum.gr/en/terms-use) · [Paris Musées collection portal legal information](https://www.parismuseescollections.paris.fr/en/credits-and-legal-information) · [Haus Hiltl venue](https://hiltl.ch/de/standorte/hiltl-a-la-carte-restaurant/)
+- Open-Meteo's public forecast endpoint is for non-commercial use. Its data is CC BY 4.0. Normalized weather carries a source link and UTC retrieval timestamp. Any display of weather data should credit Open-Meteo, link the license and identify the normalization. Frankfurter identifies its rates as reference data and requests caching. FX results link the provider and retain its reference date. [Open-Meteo terms](https://open-meteo.com/en/terms) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Frankfurter API and usage](https://frankfurter.dev/)
+
+## Curation and known gaps
+
+When a P625 claim had preferred rank, the catalog used that point. For a small number of records with multiple normal-rank points at the site, it uses the first point. Coverage is checked on load and in tests. Missing coordinates, points beyond the published rectangle, unclear venue identity and flagged closures were excluded. The Gellért Baths closed for renovations, Budapest's Museum of Applied Arts main building was withheld, and Castel dell'Ovo was excluded during its public-access works. [Gellért Baths notice](https://www.gellertbath.hu/en/) · [Museum of Applied Arts building closure record](https://www.imm.hu/files/inlineattachments/gazdasagi/2022_sz_veges.pdf) · [Naples closure record](https://www.comune.napoli.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252Fc%252F7%252FD.089f375026920a84fa8e/P/BLOB%3AID%3D44493/E/pdf?mode=download)
+
+Categories, interest tags, indoor/outdoor setting and estimated duration are editorial planning metadata. The initial category defaults are 90 minutes for museums, 60 for parks and food, and 45 for sightseeing and culture. Large complexes can need more time. Admission is a snapshot scoped to the named product. Operating hours, future rates, discounts and visitor access require separate checks. Market listings are food-oriented stops. Istanbul and Athens still have thin seated-dining coverage. Several monuments share sites or admission areas, so a later planner should avoid overlapping visits and double-counting tickets.
+
+For a refresh, review candidates for city membership, public visitor relevance and current operator evidence. Update the source revision and retrieval time for checked claims and mark unsupported price fields unknown. Run the catalog suite before using refreshed data.

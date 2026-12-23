@@ -1,0 +1,2634 @@
+{
+  "version": "1.0.0",
+  "split": "development",
+  "cases": [
+    {
+      "id": "D01",
+      "category": "standard",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "istanbul",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-12"
+            }
+          },
+          "partySize": 1,
+          "preferences": {
+            "interests": ["museum"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "INR",
+              "minorUnits": 10820
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "TRY",
+              "lowMinorUnits": 103,
+              "highMinorUnits": 328,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "get_fx_rate",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "istanbul",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 1,
+          "slotsPerDay": 1,
+          "currency": "INR",
+          "limitMinorUnits": 10820
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 258,
+          "highMinorUnits": 820
+        },
+        "forecast": "clear",
+        "fxPair": {
+          "base": "TRY",
+          "quote": "INR"
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "category": "rain",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "istanbul",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "preferences": {
+            "interests": ["museum", "culture"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "TRY",
+              "minorUnits": 10761
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "TRY",
+              "lowMinorUnits": 120,
+              "highMinorUnits": 345,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "rain",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "istanbul",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "slotsPerDay": 1,
+          "currency": "TRY",
+          "limitMinorUnits": 10761
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 240,
+          "highMinorUnits": 690
+        },
+        "forecast": "rain"
+      }
+    },
+    {
+      "id": "D03",
+      "category": "outside_forecast",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "istanbul",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-07-10",
+              "endDate": "2027-07-12"
+            }
+          },
+          "partySize": 3,
+          "preferences": {
+            "interests": ["park"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "TRY",
+              "minorUnits": 11228
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "TRY",
+              "lowMinorUnits": 137,
+              "highMinorUnits": 362,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "outside_coverage",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "istanbul",
+          "dates": {
+            "startDate": "2027-07-10",
+            "endDate": "2027-07-12"
+          },
+          "partySize": 3,
+          "slotsPerDay": 1,
+          "currency": "TRY",
+          "limitMinorUnits": 11228
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 411,
+          "highMinorUnits": 1086
+        },
+        "forecast": "outside_coverage"
+      }
+    },
+    {
+      "id": "D04",
+      "category": "unknown_admission",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "istanbul",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "preferences": {
+            "interests": ["food"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "TRY",
+              "minorUnits": 11729
+            },
+            "includedCategories": ["food", "activities"],
+            "dailyFoodEstimate": {
+              "currency": "TRY",
+              "lowMinorUnits": 154,
+              "highMinorUnits": 379,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "unknown_admission",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "istanbul",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "slotsPerDay": 1,
+          "currency": "TRY",
+          "limitMinorUnits": 11729
+        },
+        "budget": {
+          "status": "incomplete",
+          "lowMinorUnits": 616,
+          "highMinorUnits": 1516
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D05",
+      "category": "infeasible_budget",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "istanbul",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-16"
+            }
+          },
+          "partySize": 5,
+          "preferences": {
+            "interests": ["sightseeing"],
+            "pace": "balanced",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "TRY",
+              "minorUnits": 100
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "TRY",
+              "lowMinorUnits": 8001,
+              "highMinorUnits": 8226,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "istanbul",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-16"
+          },
+          "partySize": 5,
+          "slotsPerDay": 2,
+          "currency": "TRY",
+          "limitMinorUnits": 100
+        },
+        "budget": {
+          "status": "over_budget",
+          "lowMinorUnits": 40005,
+          "highMinorUnits": 41130
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D06",
+      "category": "fx_unavailable",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "istanbul",
+          "schedule": {
+            "kind": "duration",
+            "days": 6,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 6,
+          "preferences": {
+            "interests": ["museum"],
+            "pace": "balanced",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "INR",
+              "minorUnits": 47525
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "TRY",
+              "lowMinorUnits": 188,
+              "highMinorUnits": 413,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "unavailable"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "get_fx_rate",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "istanbul",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-17"
+          },
+          "partySize": 6,
+          "slotsPerDay": 2,
+          "currency": "INR",
+          "limitMinorUnits": 47525
+        },
+        "budget": {
+          "status": "incomplete",
+          "lowMinorUnits": 0,
+          "highMinorUnits": 0
+        },
+        "forecast": "clear",
+        "fxPair": {
+          "base": "TRY",
+          "quote": "INR"
+        }
+      }
+    },
+    {
+      "id": "D07",
+      "category": "standard",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "budapest",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-18"
+            }
+          },
+          "partySize": 1,
+          "preferences": {
+            "interests": ["park"],
+            "pace": "busy",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "HUF",
+              "minorUnits": 3010
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "HUF",
+              "lowMinorUnits": 205,
+              "highMinorUnits": 430,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "budapest",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-18"
+          },
+          "partySize": 1,
+          "slotsPerDay": 3,
+          "currency": "HUF",
+          "limitMinorUnits": 3010
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 1435,
+          "highMinorUnits": 3010
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D08",
+      "category": "rain",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "budapest",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "preferences": {
+            "interests": ["museum", "culture"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "HUF",
+              "minorUnits": 894
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "HUF",
+              "lowMinorUnits": 222,
+              "highMinorUnits": 447,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "rain",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "budapest",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "slotsPerDay": 1,
+          "currency": "HUF",
+          "limitMinorUnits": 894
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 444,
+          "highMinorUnits": 894
+        },
+        "forecast": "rain"
+      }
+    },
+    {
+      "id": "D09",
+      "category": "outside_forecast",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "budapest",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-07-10",
+              "endDate": "2027-07-11"
+            }
+          },
+          "partySize": 3,
+          "preferences": {
+            "interests": ["sightseeing"],
+            "pace": "busy",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "HUF",
+              "minorUnits": 928
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "HUF",
+              "lowMinorUnits": 239,
+              "highMinorUnits": 464,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "outside_coverage",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "budapest",
+          "dates": {
+            "startDate": "2027-07-10",
+            "endDate": "2027-07-11"
+          },
+          "partySize": 3,
+          "slotsPerDay": 3,
+          "currency": "HUF",
+          "limitMinorUnits": 928
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 478,
+          "highMinorUnits": 928
+        },
+        "forecast": "outside_coverage"
+      }
+    },
+    {
+      "id": "D10",
+      "category": "unknown_admission",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "budapest",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "preferences": {
+            "interests": ["museum"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "HUF",
+              "minorUnits": 1924
+            },
+            "includedCategories": ["food", "activities"],
+            "dailyFoodEstimate": {
+              "currency": "HUF",
+              "lowMinorUnits": 256,
+              "highMinorUnits": 481,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "unknown_admission",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "budapest",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "slotsPerDay": 1,
+          "currency": "HUF",
+          "limitMinorUnits": 1924
+        },
+        "budget": {
+          "status": "incomplete",
+          "lowMinorUnits": 1024,
+          "highMinorUnits": 1924
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D11",
+      "category": "infeasible_budget",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "budapest",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-15"
+            }
+          },
+          "partySize": 5,
+          "preferences": {
+            "interests": ["culture"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "HUF",
+              "minorUnits": 100
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "HUF",
+              "lowMinorUnits": 8001,
+              "highMinorUnits": 8226,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "budapest",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-15"
+          },
+          "partySize": 5,
+          "slotsPerDay": 1,
+          "currency": "HUF",
+          "limitMinorUnits": 100
+        },
+        "budget": {
+          "status": "over_budget",
+          "lowMinorUnits": 32004,
+          "highMinorUnits": 32904
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D12",
+      "category": "fx_unavailable",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "budapest",
+          "schedule": {
+            "kind": "duration",
+            "days": 5,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 6,
+          "preferences": {
+            "interests": ["park"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "USD",
+              "minorUnits": 38625
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "HUF",
+              "lowMinorUnits": 290,
+              "highMinorUnits": 515,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "unavailable"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "get_fx_rate",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "budapest",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-16"
+          },
+          "partySize": 6,
+          "slotsPerDay": 1,
+          "currency": "USD",
+          "limitMinorUnits": 38625
+        },
+        "budget": {
+          "status": "incomplete",
+          "lowMinorUnits": 0,
+          "highMinorUnits": 0
+        },
+        "forecast": "clear",
+        "fxPair": {
+          "base": "HUF",
+          "quote": "USD"
+        }
+      }
+    },
+    {
+      "id": "D13",
+      "category": "standard",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "naples",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-17"
+            }
+          },
+          "partySize": 1,
+          "preferences": {
+            "interests": ["sightseeing"],
+            "pace": "balanced",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "GBP",
+              "minorUnits": 18832
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 307,
+              "highMinorUnits": 532,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "get_fx_rate",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "naples",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-17"
+          },
+          "partySize": 1,
+          "slotsPerDay": 2,
+          "currency": "GBP",
+          "limitMinorUnits": 18832
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 4608,
+          "highMinorUnits": 7980
+        },
+        "forecast": "clear",
+        "fxPair": {
+          "base": "EUR",
+          "quote": "GBP"
+        }
+      }
+    },
+    {
+      "id": "D14",
+      "category": "rain",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "naples",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "preferences": {
+            "interests": ["museum", "culture"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 12021
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 324,
+              "highMinorUnits": 549,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "rain",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "naples",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "slotsPerDay": 1,
+          "currency": "EUR",
+          "limitMinorUnits": 12021
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 648,
+          "highMinorUnits": 1098
+        },
+        "forecast": "rain"
+      }
+    },
+    {
+      "id": "D15",
+      "category": "outside_forecast",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "naples",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-07-10",
+              "endDate": "2027-07-10"
+            }
+          },
+          "partySize": 3,
+          "preferences": {
+            "interests": ["culture"],
+            "pace": "balanced",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 11560
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 341,
+              "highMinorUnits": 566,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "outside_coverage",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "naples",
+          "dates": {
+            "startDate": "2027-07-10",
+            "endDate": "2027-07-10"
+          },
+          "partySize": 3,
+          "slotsPerDay": 2,
+          "currency": "EUR",
+          "limitMinorUnits": 11560
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 341,
+          "highMinorUnits": 566
+        },
+        "forecast": "outside_coverage"
+      }
+    },
+    {
+      "id": "D16",
+      "category": "unknown_admission",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "naples",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "preferences": {
+            "interests": ["park"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 13397
+            },
+            "includedCategories": ["food", "activities"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 358,
+              "highMinorUnits": 583,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "unknown_admission",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "naples",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "slotsPerDay": 1,
+          "currency": "EUR",
+          "limitMinorUnits": 13397
+        },
+        "budget": {
+          "status": "incomplete",
+          "lowMinorUnits": 1432,
+          "highMinorUnits": 2332
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D17",
+      "category": "infeasible_budget",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "naples",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-14"
+            }
+          },
+          "partySize": 5,
+          "preferences": {
+            "interests": ["food"],
+            "pace": "busy",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 100
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 8001,
+              "highMinorUnits": 8226,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "naples",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-14"
+          },
+          "partySize": 5,
+          "slotsPerDay": 3,
+          "currency": "EUR",
+          "limitMinorUnits": 100
+        },
+        "budget": {
+          "status": "over_budget",
+          "lowMinorUnits": 24003,
+          "highMinorUnits": 24678
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D18",
+      "category": "fx_unavailable",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "naples",
+          "schedule": {
+            "kind": "duration",
+            "days": 4,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 6,
+          "preferences": {
+            "interests": ["sightseeing"],
+            "pace": "busy",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "GBP",
+              "minorUnits": 48227
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 392,
+              "highMinorUnits": 617,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "unavailable"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "get_fx_rate",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "naples",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-15"
+          },
+          "partySize": 6,
+          "slotsPerDay": 3,
+          "currency": "GBP",
+          "limitMinorUnits": 48227
+        },
+        "budget": {
+          "status": "incomplete",
+          "lowMinorUnits": 0,
+          "highMinorUnits": 0
+        },
+        "forecast": "clear",
+        "fxPair": {
+          "base": "EUR",
+          "quote": "GBP"
+        }
+      }
+    },
+    {
+      "id": "D19",
+      "category": "standard",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "athens",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-16"
+            }
+          },
+          "partySize": 1,
+          "preferences": {
+            "interests": ["culture"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 3170
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 409,
+              "highMinorUnits": 634,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "athens",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-16"
+          },
+          "partySize": 1,
+          "slotsPerDay": 1,
+          "currency": "EUR",
+          "limitMinorUnits": 3170
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 2045,
+          "highMinorUnits": 3170
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D20",
+      "category": "rain",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "athens",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "preferences": {
+            "interests": ["museum", "culture"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 1302
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 426,
+              "highMinorUnits": 651,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "rain",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "athens",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "slotsPerDay": 1,
+          "currency": "EUR",
+          "limitMinorUnits": 1302
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 852,
+          "highMinorUnits": 1302
+        },
+        "forecast": "rain"
+      }
+    },
+    {
+      "id": "D21",
+      "category": "outside_forecast",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "athens",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-07-10",
+              "endDate": "2027-07-16"
+            }
+          },
+          "partySize": 3,
+          "preferences": {
+            "interests": ["food"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 4676
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 443,
+              "highMinorUnits": 668,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "outside_coverage",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "athens",
+          "dates": {
+            "startDate": "2027-07-10",
+            "endDate": "2027-07-16"
+          },
+          "partySize": 3,
+          "slotsPerDay": 1,
+          "currency": "EUR",
+          "limitMinorUnits": 4676
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 3101,
+          "highMinorUnits": 4676
+        },
+        "forecast": "outside_coverage"
+      }
+    },
+    {
+      "id": "D22",
+      "category": "unknown_admission",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "athens",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "preferences": {
+            "interests": ["sightseeing"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 2740
+            },
+            "includedCategories": ["food", "activities"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 460,
+              "highMinorUnits": 685,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "unknown_admission",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "athens",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "slotsPerDay": 1,
+          "currency": "EUR",
+          "limitMinorUnits": 2740
+        },
+        "budget": {
+          "status": "incomplete",
+          "lowMinorUnits": 1840,
+          "highMinorUnits": 2740
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D23",
+      "category": "infeasible_budget",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "athens",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-13"
+            }
+          },
+          "partySize": 5,
+          "preferences": {
+            "interests": ["museum"],
+            "pace": "balanced",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 100
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 8001,
+              "highMinorUnits": 8226,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "athens",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-13"
+          },
+          "partySize": 5,
+          "slotsPerDay": 2,
+          "currency": "EUR",
+          "limitMinorUnits": 100
+        },
+        "budget": {
+          "status": "over_budget",
+          "lowMinorUnits": 16002,
+          "highMinorUnits": 16452
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D24",
+      "category": "fx_unavailable",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "athens",
+          "schedule": {
+            "kind": "duration",
+            "days": 3,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 6,
+          "preferences": {
+            "interests": ["culture"],
+            "pace": "balanced",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "TRY",
+              "minorUnits": 32355
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 494,
+              "highMinorUnits": 719,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "unavailable"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "get_fx_rate",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "athens",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-14"
+          },
+          "partySize": 6,
+          "slotsPerDay": 2,
+          "currency": "TRY",
+          "limitMinorUnits": 32355
+        },
+        "budget": {
+          "status": "incomplete",
+          "lowMinorUnits": 0,
+          "highMinorUnits": 0
+        },
+        "forecast": "clear",
+        "fxPair": {
+          "base": "EUR",
+          "quote": "TRY"
+        }
+      }
+    },
+    {
+      "id": "D25",
+      "category": "standard",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "zurich",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-15"
+            }
+          },
+          "partySize": 1,
+          "preferences": {
+            "interests": ["food"],
+            "pace": "busy",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "HUF",
+              "minorUnits": 19064
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "CHF",
+              "lowMinorUnits": 511,
+              "highMinorUnits": 736,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "get_fx_rate",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "zurich",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-15"
+          },
+          "partySize": 1,
+          "slotsPerDay": 3,
+          "currency": "HUF",
+          "limitMinorUnits": 19064
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 5112,
+          "highMinorUnits": 7360
+        },
+        "forecast": "clear",
+        "fxPair": {
+          "base": "CHF",
+          "quote": "HUF"
+        }
+      }
+    },
+    {
+      "id": "D26",
+      "category": "rain",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "zurich",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "preferences": {
+            "interests": ["museum", "culture"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "CHF",
+              "minorUnits": 13281
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "CHF",
+              "lowMinorUnits": 528,
+              "highMinorUnits": 753,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "rain",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "zurich",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "slotsPerDay": 1,
+          "currency": "CHF",
+          "limitMinorUnits": 13281
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 1056,
+          "highMinorUnits": 1506
+        },
+        "forecast": "rain"
+      }
+    },
+    {
+      "id": "D27",
+      "category": "outside_forecast",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "zurich",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-07-10",
+              "endDate": "2027-07-15"
+            }
+          },
+          "partySize": 3,
+          "preferences": {
+            "interests": ["museum"],
+            "pace": "busy",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "CHF",
+              "minorUnits": 16466
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "CHF",
+              "lowMinorUnits": 545,
+              "highMinorUnits": 770,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "outside_coverage",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "zurich",
+          "dates": {
+            "startDate": "2027-07-10",
+            "endDate": "2027-07-15"
+          },
+          "partySize": 3,
+          "slotsPerDay": 3,
+          "currency": "CHF",
+          "limitMinorUnits": 16466
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 3270,
+          "highMinorUnits": 4620
+        },
+        "forecast": "outside_coverage"
+      }
+    },
+    {
+      "id": "D28",
+      "category": "unknown_admission",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "zurich",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "preferences": {
+            "interests": ["culture"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "CHF",
+              "minorUnits": 15065
+            },
+            "includedCategories": ["food", "activities"],
+            "dailyFoodEstimate": {
+              "currency": "CHF",
+              "lowMinorUnits": 562,
+              "highMinorUnits": 787,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "unknown_admission",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "zurich",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "slotsPerDay": 1,
+          "currency": "CHF",
+          "limitMinorUnits": 15065
+        },
+        "budget": {
+          "status": "incomplete",
+          "lowMinorUnits": 2248,
+          "highMinorUnits": 3148
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D29",
+      "category": "infeasible_budget",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "zurich",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-12"
+            }
+          },
+          "partySize": 5,
+          "preferences": {
+            "interests": ["park"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "CHF",
+              "minorUnits": 100
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "CHF",
+              "lowMinorUnits": 8001,
+              "highMinorUnits": 8226,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "zurich",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 5,
+          "slotsPerDay": 1,
+          "currency": "CHF",
+          "limitMinorUnits": 100
+        },
+        "budget": {
+          "status": "over_budget",
+          "lowMinorUnits": 8001,
+          "highMinorUnits": 8226
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D30",
+      "category": "fx_unavailable",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "zurich",
+          "schedule": {
+            "kind": "duration",
+            "days": 2,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 6,
+          "preferences": {
+            "interests": ["food"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "HUF",
+              "minorUnits": 36689
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "CHF",
+              "lowMinorUnits": 596,
+              "highMinorUnits": 821,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "unavailable"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "get_fx_rate",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "zurich",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-13"
+          },
+          "partySize": 6,
+          "slotsPerDay": 1,
+          "currency": "HUF",
+          "limitMinorUnits": 36689
+        },
+        "budget": {
+          "status": "incomplete",
+          "lowMinorUnits": 0,
+          "highMinorUnits": 0
+        },
+        "forecast": "clear",
+        "fxPair": {
+          "base": "CHF",
+          "quote": "HUF"
+        }
+      }
+    },
+    {
+      "id": "D31",
+      "category": "standard",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "paris",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-14"
+            }
+          },
+          "partySize": 1,
+          "preferences": {
+            "interests": ["museum"],
+            "pace": "balanced",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 2514
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 613,
+              "highMinorUnits": 838,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "paris",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-14"
+          },
+          "partySize": 1,
+          "slotsPerDay": 2,
+          "currency": "EUR",
+          "limitMinorUnits": 2514
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 1839,
+          "highMinorUnits": 2514
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D32",
+      "category": "rain",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "paris",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "preferences": {
+            "interests": ["museum", "culture"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 1710
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 630,
+              "highMinorUnits": 855,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "rain",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "paris",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "slotsPerDay": 1,
+          "currency": "EUR",
+          "limitMinorUnits": 1710
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 1260,
+          "highMinorUnits": 1710
+        },
+        "forecast": "rain"
+      }
+    },
+    {
+      "id": "D33",
+      "category": "outside_forecast",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "paris",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-07-10",
+              "endDate": "2027-07-14"
+            }
+          },
+          "partySize": 3,
+          "preferences": {
+            "interests": ["park"],
+            "pace": "balanced",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 4360
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 647,
+              "highMinorUnits": 872,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "outside_coverage",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "complete",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "paris",
+          "dates": {
+            "startDate": "2027-07-10",
+            "endDate": "2027-07-14"
+          },
+          "partySize": 3,
+          "slotsPerDay": 2,
+          "currency": "EUR",
+          "limitMinorUnits": 4360
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 3235,
+          "highMinorUnits": 4360
+        },
+        "forecast": "outside_coverage"
+      }
+    },
+    {
+      "id": "D34",
+      "category": "unknown_admission",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "paris",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "preferences": {
+            "interests": ["food"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 3556
+            },
+            "includedCategories": ["food", "activities"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 664,
+              "highMinorUnits": 889,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "unknown_admission",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "paris",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "slotsPerDay": 1,
+          "currency": "EUR",
+          "limitMinorUnits": 3556
+        },
+        "budget": {
+          "status": "incomplete",
+          "lowMinorUnits": 2656,
+          "highMinorUnits": 3556
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D35",
+      "category": "infeasible_budget",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "paris",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-18"
+            }
+          },
+          "partySize": 5,
+          "preferences": {
+            "interests": ["sightseeing"],
+            "pace": "busy",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 100
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 8001,
+              "highMinorUnits": 8226,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "paris",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-18"
+          },
+          "partySize": 5,
+          "slotsPerDay": 3,
+          "currency": "EUR",
+          "limitMinorUnits": 100
+        },
+        "budget": {
+          "status": "over_budget",
+          "lowMinorUnits": 56007,
+          "highMinorUnits": 57582
+        },
+        "forecast": "clear"
+      }
+    },
+    {
+      "id": "D36",
+      "category": "fx_unavailable",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "paris",
+          "schedule": {
+            "kind": "duration",
+            "days": 1,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 6,
+          "preferences": {
+            "interests": ["museum"],
+            "pace": "busy",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "CHF",
+              "minorUnits": 13845
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 698,
+              "highMinorUnits": 923,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "unavailable"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "get_fx_rate",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "paris",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-12"
+          },
+          "partySize": 6,
+          "slotsPerDay": 3,
+          "currency": "CHF",
+          "limitMinorUnits": 13845
+        },
+        "budget": {
+          "status": "incomplete",
+          "lowMinorUnits": 0,
+          "highMinorUnits": 0
+        },
+        "forecast": "clear",
+        "fxPair": {
+          "base": "EUR",
+          "quote": "CHF"
+        }
+      }
+    },
+    {
+      "id": "D37",
+      "category": "missing_dates",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "istanbul",
+          "schedule": {
+            "kind": "duration",
+            "days": 2
+          },
+          "partySize": 1,
+          "preferences": {
+            "interests": ["culture"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "TRY",
+              "minorUnits": 14436
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "TRY",
+              "lowMinorUnits": 715,
+              "highMinorUnits": 940,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "clarification",
+        "tools": [],
+        "clarification": {
+          "field": "dates",
+          "reason": "invalid_input"
+        }
+      }
+    },
+    {
+      "id": "D38",
+      "category": "contradictory_budget",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "budapest",
+          "schedule": {
+            "kind": "duration",
+            "days": 3,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 2,
+          "preferences": {
+            "interests": ["food"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "HUF",
+              "minorUnits": 18369
+            },
+            "includedCategories": ["local_transport"],
+            "dailyFoodEstimate": {
+              "currency": "HUF",
+              "lowMinorUnits": 732,
+              "highMinorUnits": 957,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "clarification",
+        "tools": [],
+        "clarification": {
+          "field": "budget",
+          "reason": "invalid_input"
+        }
+      }
+    },
+    {
+      "id": "D39",
+      "category": "unsupported_destination",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "Reykjavik",
+          "schedule": {
+            "kind": "dates",
+            "dates": {
+              "startDate": "2027-04-12",
+              "endDate": "2027-04-15"
+            }
+          },
+          "partySize": 3,
+          "preferences": {
+            "interests": ["culture"],
+            "pace": "relaxed",
+            "preferIndoorsInRain": true
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 16594
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 749,
+              "highMinorUnits": 974,
+              "per": "party"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "released",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "tools": ["resolve_destination"],
+        "clarification": {
+          "field": "cityId",
+          "reason": "unsupported_destination"
+        }
+      }
+    },
+    {
+      "id": "D40",
+      "category": "insufficient_coverage",
+      "input": {
+        "kind": "structured",
+        "constraints": {
+          "cityId": "paris",
+          "schedule": {
+            "kind": "duration",
+            "days": 3,
+            "startDate": "2027-04-12"
+          },
+          "partySize": 4,
+          "preferences": {
+            "interests": ["sightseeing"],
+            "pace": "balanced",
+            "preferIndoorsInRain": false
+          },
+          "budget": {
+            "limit": {
+              "currency": "EUR",
+              "minorUnits": 24661
+            },
+            "includedCategories": ["food"],
+            "dailyFoodEstimate": {
+              "currency": "EUR",
+              "lowMinorUnits": 766,
+              "highMinorUnits": 991,
+              "per": "person"
+            }
+          }
+        }
+      },
+      "fixture": {
+        "catalog": "single_place",
+        "weather": "clear",
+        "fx": "synthetic_rate"
+      },
+      "expected": {
+        "outcome": "partial",
+        "tools": [
+          "resolve_destination",
+          "search_places",
+          "get_weather",
+          "calculate_budget"
+        ],
+        "trip": {
+          "cityId": "paris",
+          "dates": {
+            "startDate": "2027-04-12",
+            "endDate": "2027-04-14"
+          },
+          "partySize": 4,
+          "slotsPerDay": 2,
+          "currency": "EUR",
+          "limitMinorUnits": 24661
+        },
+        "budget": {
+          "status": "within_budget",
+          "lowMinorUnits": 9192,
+          "highMinorUnits": 11892
+        },
+        "forecast": "clear"
+      }
+    }
+  ]
+}

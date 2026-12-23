@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Temporary Puter guest feasibility</title>
+  <h1>Temporary Puter guest feasibility</h1>
+  <p>Use a fresh signed-out browser profile. This tests one synthetic request with the temporary session's own allowance.</p>
+  <button id="check" type="button" disabled>Check temporary guest access</button>
+  <button id="run" type="button" disabled>Run one free-route request</button>
+  <pre id="preflight" aria-live="polite"></pre>
+  <pre id="result" aria-live="polite"></pre>
+  <script src="https://js.puter.com/v2/"></script>
+  <script type="module">
+    import { prepareGuestSmoke } from "./guest.mjs";
+    if (location.hostname === "127.0.0.1" && window.puter) {
+      const guest = prepareGuestSmoke(window.puter);
+      const check = document.querySelector("#check");
+      const run = document.querySelector("#run");
+      check.disabled = false;
+      check.onclick = async () => {
+        check.disabled = true;
+        const verdict = await guest.preflight().catch((error) => ({
+          ready: false, reason: ["auth_canceled", "auth_timeout", "phone_verification_required",
+            "card_verification_required", "network_error", "request_timeout"].includes(error?.code ?? error?.error)
+            ? error.code ?? error.error : "guest-preflight-failed",
+        }));
+        document.querySelector("#preflight").textContent = JSON.stringify(verdict, null, 2);
+        run.disabled = !verdict.ready;
+      };
+      run.onclick = async () => {
+        run.disabled = true;
+        const result = await guest.run().catch(() => ({ valid: false, code: "guest-guard-failed" }));
+        document.querySelector("#result").textContent = JSON.stringify(result, null, 2);
+      };
+    }
+  </script>
+</html>

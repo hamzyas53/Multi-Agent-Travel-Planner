@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "cities": [
+    {
+      "cityId": "istanbul",
+      "name": "Istanbul",
+      "country": "Türkiye",
+      "aliases": ["İstanbul", "Istanbul, Türkiye", "Istanbul, Turkey"],
+      "coordinates": {
+        "latitude": 41.01,
+        "longitude": 28.960278
+      },
+      "timeZone": "Europe/Istanbul",
+      "localCurrency": "TRY",
+      "bounds": {
+        "southwest": {
+          "latitude": 40.94,
+          "longitude": 28.9
+        },
+        "northeast": {
+          "latitude": 41.13,
+          "longitude": 29.11
+        },
+        "description": "Central Istanbul on both shores, including the historic peninsula, Beyoğlu and nearby Üsküdar and Kadıköy. Cross-strait travel is a separate planning constraint."
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q406",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q406",
+        "retrievedAt": "2026-12-23T01:09:36.716291Z",
+        "revision": 2584646580
+      }
+    },
+    {
+      "cityId": "budapest",
+      "name": "Budapest",
+      "country": "Hungary",
+      "aliases": ["Budapest, Hungary", "Budapest, Magyarország"],
+      "coordinates": {
+        "latitude": 47.498333,
+        "longitude": 19.040833
+      },
+      "timeZone": "Europe/Budapest",
+      "localCurrency": "HUF",
+      "bounds": {
+        "southwest": {
+          "latitude": 47.45,
+          "longitude": 18.98
+        },
+        "northeast": {
+          "latitude": 47.57,
+          "longitude": 19.14
+        },
+        "description": "Central Buda, Pest and the nearby Danube islands within the catalog rectangle."
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1781",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1781",
+        "retrievedAt": "2026-12-23T01:09:36.716291Z",
+        "revision": 2583197817
+      }
+    },
+    {
+      "cityId": "naples",
+      "name": "Naples",
+      "country": "Italy",
+      "aliases": ["Napoli", "Naples, Italy", "Napoli, Italia"],
+      "coordinates": {
+        "latitude": 40.835833,
+        "longitude": 14.248611
+      },
+      "timeZone": "Europe/Rome",
+      "localCurrency": "EUR",
+      "bounds": {
+        "southwest": {
+          "latitude": 40.797,
+          "longitude": 14.16
+        },
+        "northeast": {
+          "latitude": 40.895,
+          "longitude": 14.31
+        },
+        "description": "The city center, waterfront, Capodimonte, Vomero and western urban sites within the catalog rectangle. Pompeii and other intercity excursions are excluded."
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q2634",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2634",
+        "retrievedAt": "2026-12-23T01:09:36.716291Z",
+        "revision": 2584447361
+      }
+    },
+    {
+      "cityId": "athens",
+      "name": "Athens",
+      "country": "Greece",
+      "aliases": ["Athina", "Athína", "Αθήνα", "Athens, Greece"],
+      "coordinates": {
+        "latitude": 37.984167,
+        "longitude": 23.728056
+      },
+      "timeZone": "Europe/Athens",
+      "localCurrency": "EUR",
+      "bounds": {
+        "southwest": {
+          "latitude": 37.955,
+          "longitude": 23.705
+        },
+        "northeast": {
+          "latitude": 38.01,
+          "longitude": 23.775
+        },
+        "description": "Central Athens and adjacent city neighborhoods within the catalog rectangle. Piraeus and Cape Sounion are excluded."
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q1524",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1524",
+        "retrievedAt": "2026-12-23T01:09:36.716291Z",
+        "revision": 2583197662
+      }
+    },
+    {
+      "cityId": "zurich",
+      "name": "Zurich",
+      "country": "Switzerland",
+      "aliases": ["Zürich", "Zurich, Switzerland", "Zürich, Schweiz"],
+      "coordinates": {
+        "latitude": 47.374444,
+        "longitude": 8.541111
+      },
+      "timeZone": "Europe/Zurich",
+      "localCurrency": "CHF",
+      "bounds": {
+        "southwest": {
+          "latitude": 47.325,
+          "longitude": 8.47
+        },
+        "northeast": {
+          "latitude": 47.423,
+          "longitude": 8.585
+        },
+        "description": "Urban Zürich, its lakefront and nearby city hills within the catalog rectangle. Lake excursions and intercity trips are excluded."
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q72",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q72",
+        "retrievedAt": "2026-12-23T01:09:36.716291Z",
+        "revision": 2583337173
+      }
+    },
+    {
+      "cityId": "paris",
+      "name": "Paris",
+      "country": "France",
+      "aliases": ["Paris, France", "Paris, Île-de-France"],
+      "coordinates": {
+        "latitude": 48.856667,
+        "longitude": 2.352222
+      },
+      "timeZone": "Europe/Paris",
+      "localCurrency": "EUR",
+      "bounds": {
+        "southwest": {
+          "latitude": 48.813,
+          "longitude": 2.255
+        },
+        "northeast": {
+          "latitude": 48.906,
+          "longitude": 2.419
+        },
+        "description": "Central Paris and its urban arrondissements within the catalog rectangle. Versailles, Disneyland Paris and suburban excursions are excluded."
+      },
+      "source": {
+        "kind": "reference",
+        "id": "Q90",
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q90",
+        "retrievedAt": "2026-12-23T01:09:36.716291Z",
+        "revision": 2584876723
+      }
+    }
+  ]
+}
