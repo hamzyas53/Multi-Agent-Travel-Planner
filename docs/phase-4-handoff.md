@@ -58,7 +58,7 @@ Phase 5 can build interactive revision and approval around the current-run key, 
 
 ## Graphify freshness
 
-[Local report](../graphify-out/phase-4/GRAPH_REPORT.md) · [Graph JSON](../graphify-out/phase-4/graph.json) · [Interactive graph](../graphify-out/phase-4/graph.html) · [Source snapshot](../graphify-out/phase-4/source-snapshot.json)
+Local report (local only, `graphify-out/phase-4/GRAPH_REPORT.md`) · Graph JSON (local only, `graphify-out/phase-4/graph.json`) · Interactive graph (local only, `graphify-out/phase-4/graph.html`) · Source snapshot (local only, `graphify-out/phase-4/source-snapshot.json`)
 
 Graphify 0.9.132 refreshed the graph at **2026-12-23T02:15:50.762Z** from the working tree based on `51d4455b80ef361ffe90442c260d80befdd4878b`. The ordered 51-path source fingerprint is `552c793fc083d677a1b4d84a97adb8e3c2c16218cc68d4363eef49e33588ee60`. The initial Phase 4 scan sent 50 code files to the AST extractor. Seven produced no symbols. Source review and tests cover those paths.
 

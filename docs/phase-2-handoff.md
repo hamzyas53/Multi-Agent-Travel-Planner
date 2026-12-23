@@ -53,7 +53,7 @@ The weather check used the non-commercial endpoint. Its documented limits are 60
 
 ## Graphify
 
-[Local graph report](../graphify-out/phase-2/GRAPH_REPORT.md) · [Graph JSON](../graphify-out/phase-2/graph.json) · [Interactive graph](../graphify-out/phase-2/graph.html) · [Source snapshot](../graphify-out/phase-2/source-snapshot.json)
+Local graph report (local only, `graphify-out/phase-2/GRAPH_REPORT.md`) · Graph JSON (local only, `graphify-out/phase-2/graph.json`) · Interactive graph (local only, `graphify-out/phase-2/graph.html`) · Source snapshot (local only, `graphify-out/phase-2/source-snapshot.json`)
 
 Graphify 0.9.132 refreshed the local AST graph on **2026-12-23 at 01:24:23.674 UTC**. It indexed the Phase 2 working tree based on revision `51d4455b80ef361ffe90442c260d80befdd4878b`. The manifest-ordered working-tree SHA-256 is `a8cbe2eeb31a0f01a4575a6b14fdc9c9e0c6706aaef1bfcf168b48ef1aed624a`. The artifacts are ignored by Git.
 
